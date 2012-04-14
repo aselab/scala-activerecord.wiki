@@ -40,7 +40,7 @@ test {
 
 設定名   |   型  | 説明                 | デフォルト値
 --------|-------|---------------------|------------
-schema  | 文字列 | テーブル定義クラス名   | "models.Tables"
+schema  | 文字列 | スキーマ定義クラス名   | "models.Tables"
 driver  | 文字列 | DB接続ドライバクラス名 | "org.h2.Driver"  
 jdbcurl | 文字列 | JDBC接続文字列       | "jdbc:h2:mem:activerecord"
 username | 文字列 | DB接続ユーザ名       | (なし)
