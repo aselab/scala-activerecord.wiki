@@ -20,11 +20,12 @@ resolvers ++= Seq(
 )
 ```
 
-また, [H2 Database Engine](http://www.h2database.com/html/main.html) 以外のDBを使用する場合, 以下のようなDBドライバの依存関係を適宜追加します.
+また, 以下のようなDBドライバの依存関係を使用するDBに合わせて適宜追加します.
 
 ```scala
 val mysqlDriver = "mysql" % "mysql-connector-java" % "5.1.10"
 val posgresDriver = "postgresql" % "postgresql" % "8.4-701.jdbc4"
+val h2Driver = "com.h2database" % "h2" % "1.3.157"
 ```
 
 ### Maven の場合
