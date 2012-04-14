@@ -1,3 +1,6 @@
+[BoneCP]: http://jolbox.com/
+[HOCON]: https://github.com/typesafehub/config
+
 ## 実行モードの指定方法
 
 システムプロパティの`run.mode`によって実行モードを指定します.
@@ -5,13 +8,13 @@
 
 ## 設定の定義方法
 
-scala-activverecord は [[BoneCP | http://jolbox.com/]] でDB管理を行なっています.
+scala-activverecord は [BoneCP] でDB管理を行なっています.
 
 設定を定義する場合, クラスパス上の `activerecord.conf` に記述します. (例: `src/main/resources/activerecord.conf`)
 
 `[実行モード].[設定名] = [設定値]` の形式で記述します.
 
-> **Note :** 設定形式は [HOCON](https://github.com/typesafehub/config) 形式です.
+> **Note :** 設定形式は [HOCON] 形式です.
 
 ### activerecord.conf 設定例
 
