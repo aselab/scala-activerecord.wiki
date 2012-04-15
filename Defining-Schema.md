@@ -27,7 +27,7 @@ object Tables extends ActiveRecordTables {
 }
 ```
 
-### テーブルの初期化
+### テーブルの初期化と終了処理
 
 作成したモデルを使用してDB操作を行うためには, 初期化を行う必要があります.
 
