@@ -27,18 +27,19 @@ User("you", 15).save
 ### Read
 
 ```scala
-User.findBy("name", "you").single                    // => User("you", 15)
+User.findBy("name", "you").head                      // => User("you", 15)
 User.findBy("name", "you").headOption                // => Some(User("you", 15))
 User.findBy("name", "me").headOption                 // => None
 User.findBy("age", 15).toList                        // => List(User("you", 15))
 User.findBy(("name", "you"), ("age", 15)).headOption // => Some(User("you", 15))
 User.where(_.age gte 10).toList                      // => List(User("you", 15))
+User.all.toList                                      // => List(User("you", 15))
 ```
 
 ### Update
 
 ```scala
-val user = User.findBy("name", "you").single
+val user = User.findBy("name", "you").head
 user.name = "new_user"
 user.age = 21
 user.save
@@ -48,7 +49,7 @@ user.save
 
 ```scala
 // Delete single user
-val user = User.findBy("name", "you").single
+val user = User.all.head
 user.delete
 
 // Delete all users
