@@ -16,7 +16,7 @@ object User extends ActiveRecordCompanion[User]
 
 ## 基本的なCRUD操作について
 
-上記の `User` モデルを使用して, 簡単なCRUD操作を行う例を示します.
+上記の `User` モデルを使用して, 基本的なCRUD操作を行う例を示します.
 
 ### Create
 
