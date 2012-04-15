@@ -27,6 +27,24 @@ object Tables extends ActiveRecordTables {
 }
 ```
 
+### テーブルの初期化
+
+作成したモデルを使用してDB操作を行うためには, 初期化を行う必要があります.
+
+アプリケーション起動時に作成したスキーマオブジェクトの `initialize` メソッドを実行して下さい.
+
+```scala
+Tables.initialze
+```
+
+また, アプリケーション終了時にはコネクションプール切断などの処理を行うため,
+
+作成したスキーマオブジェクトの `cleanup` メソッドを実行して下さい.
+
+```scala
+Tables.cleanup
+```
+
 ## Columns Attributes (Squeryl)
 
 pending
