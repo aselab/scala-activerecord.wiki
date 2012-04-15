@@ -1,6 +1,8 @@
 [BoneCP]: http://jolbox.com/
 [HOCON]: https://github.com/typesafehub/config
 
+# Database Settings
+
 ## 実行モードの指定方法
 
 システムプロパティの`run.mode`によって実行モードを指定します.
@@ -44,7 +46,7 @@ test {
 設定名   |   型  | 説明                 | デフォルト値
 --------|-------|---------------------|------------
 schema  | 文字列 | スキーマ定義クラス名   | "models.Tables"
-driver  | 文字列 | DB接続ドライバクラス名 | "org.h2.Driver"  
+driver  | 文字列 | DB接続ドライバクラス名 | "org.h2.Driver"
 jdbcurl | 文字列 | JDBC接続文字列       | "jdbc:h2:mem:activerecord"
 username | 文字列 | DB接続ユーザ名       | (なし)
 password | 文字列 | DB接続パスワード     | (なし)

@@ -1,3 +1,5 @@
+# Getting Started
+
 ## scala-activerecord について
 
 - 現在のバージョンは `0.1-SNAPSHOT` です.

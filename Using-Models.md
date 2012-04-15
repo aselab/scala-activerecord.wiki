@@ -1,3 +1,5 @@
+# Using Models
+
 ## モデル定義方法
 
 `com.github.aselab.activerecord.ActiveRecord` を継承したケースクラスと, 

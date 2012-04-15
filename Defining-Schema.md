@@ -1,3 +1,5 @@
+# Defining Schema
+
 ## スキーマ定義方法
 
 スキーマ定義は `com.github.aselab.aselab.ActiveRecordTables` を継承したオブジェクト内で定義します.
