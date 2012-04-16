@@ -8,7 +8,7 @@
 
 ### English
 
-Comming soon...
+Coming soon...
 
 ### Japanese
 * [[Getting Started]]
