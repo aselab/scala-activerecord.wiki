@@ -10,10 +10,12 @@
 ### Simple Build Tool (SBT) の場合
 
 build.sbt に対して以下を記述します.
+> **Note :** 使用するロギングツールは何でも構いませんが, 依存関係に含めておく必要があります.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" % "scala-activerecord" % "0.1-SNAPSHOT"
+  "com.github.aselab" % "scala-activerecord" % "0.1-SNAPSHOT",
+  "org.slf4j" % "slf4j-nop" % "1.6.4"
 )
 
 resolvers ++= Seq(
@@ -40,6 +42,11 @@ pom.xml に対して以下を記述します.
     <groupId>com.github.aselab</groupId>
     <artifactId>scala-activerecord</artifactId>
     <version>0.1-SNAPSHOT</version>
+  </dependency>
+  <dependency>
+    <groupId>org.slf4j</groupId>
+    <artifactId>slf4j-nop</artifactId>
+    <version>1.6.4</version>
   </dependency>
 </dependencies>
 ...
