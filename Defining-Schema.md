@@ -9,7 +9,7 @@
 ### スキーマ内のテーブル定義を追加する
 
 `com.github.aselab.activerecord.ActiveRecord` を継承したモデルクラス型をパラメータに取る `org.squeryl.Table[T]` 型の定数を,  
-上記のスキーマオブジェクト内で「先頭を小文字にしたモデルクラス名に `Table` を付加した名前」で定義します.
+上記のスキーマオブジェクトで定義します.
 
 例えば, `User` モデルと `Role` モデルを定義していた場合, 以下のような定義を行います.
 
@@ -23,9 +23,8 @@ import com.github.aselab.activerecord.dsl._
  * Table definition.
  */
 object Tables extends ActiveRecordTables {
-  // convention: table name must be classNameTable
-  val userTable = table[User]
-  val roleTable = table[Role]
+  val users = table[User]
+  val roles = table[Role]
 }
 ```
 
