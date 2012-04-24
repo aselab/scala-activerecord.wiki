@@ -12,7 +12,7 @@
 
 scala-activverecord は [BoneCP] でDB管理を行なっています.
 
-設定を定義する場合, クラスパス上の `activerecord.conf` に記述します. (例: `src/main/resources/activerecord.conf`)
+設定を定義する場合, クラスパス上の `application.conf` に記述します. (例: `src/main/resources/application.conf`)
 
 `[実行モード].[設定名] = [設定値]` の形式で記述します.
 
