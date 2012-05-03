@@ -41,6 +41,7 @@ If you set system property "run.mode" test, H2 JDBC driver is used.
 ### Configuration items
 
 This is a list of available configuration items.
+> **Note :** JDBC datasource is managed by [BoneCP].
 
 Key name |  Type  | Description      | Default value
 ---------|--------|------------------|------------
@@ -52,5 +53,3 @@ password | String | Password for connection | (none)
 partitionCount | Integer | BoneCP partitionCount | (none)
 maxConnectionsPerPartition | Integer | BoneCP maxConnectionsPerPartition | (none) 
 minConnectionsPerPartition | Integer | BoneCP minConnectionsPerPartition| (none)
-
-> **Note :** JDBC datasource is managed by [BoneCP].
