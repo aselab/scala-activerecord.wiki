@@ -13,7 +13,7 @@ A running mode is defined by setting system property `run.mode`, and you can sep
 Configuration file named `application.conf`, located on classpath (e.g. `src/main/resources/application.conf`),
 and written in [HOCON] format.
 
-### activerecord.conf example
+### application.conf example
 
 The format is `[running mode].[setting key] = [setting value]`.
 
@@ -38,19 +38,19 @@ test {
 
 If you set system property "run.mode" test, H2 JDBC driver is used.
 
-### 設定可能項目
+### Configuration items
 
-設定可能項目は以下の通りです.
+This is a list of available configuration items.
 
-設定名   |   型  | 説明                 | デフォルト値
---------|-------|---------------------|------------
-schema  | 文字列 | スキーマ定義クラス名   | "models.Tables"
-driver  | 文字列 | DB接続ドライバクラス名 | "org.h2.Driver"
-jdbcurl | 文字列 | JDBC接続文字列       | "jdbc:h2:mem:activerecord"
-username | 文字列 | DB接続ユーザ名       | (なし)
-password | 文字列 | DB接続パスワード     | (なし)
-partitionCount | 整数値 | BoneCP partitionCount | (なし)
-maxConnectionsPerPartition | 整数値 | BoneCP maxConnectionsPerPartition | (なし) 
-minConnectionsPerPartition | 整数値 | BoneCP minConnectionsPerPartition| (なし)
+Key name |  Type  | Description      | Default value
+---------|--------|------------------|------------
+schema   | String | Schema definition class | "models.Tables"
+driver   | String | JDBC driver             | "org.h2.Driver"
+jdbcurl  | String | JDBC URL                | "jdbc:h2:mem:activerecord"
+username | String | Username for connection | (none)
+password | String | Password for connection | (none)
+partitionCount | Integer | BoneCP partitionCount | (none)
+maxConnectionsPerPartition | Integer | BoneCP maxConnectionsPerPartition | (none) 
+minConnectionsPerPartition | Integer | BoneCP minConnectionsPerPartition| (none)
 
 > **Note :** JDBC datasource is managed by [BoneCP].
