@@ -128,9 +128,9 @@ object Tables extends ActiveRecordTables {
   val projectsToUsers = manyToMany(projects, memberships, users)
 
   // Other relations
-  val projectToMemberships = oneToMany(project, memberships)
-  val userToMemberships = oneToMany(user, memberships)
-  val roleToMemberships = oneToMany(role, memberships)
+  val projectToMemberships = oneToMany(projects, memberships)
+  val userToMemberships = oneToMany(users, memberships)
+  val roleToMemberships = oneToMany(roles, memberships)
 }
 
 case class User(name: String) extends ActiveRecord {
