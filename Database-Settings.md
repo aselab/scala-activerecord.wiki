@@ -3,22 +3,19 @@
 
 # Database Settings
 
-## 実行モードの指定方法
+## Running modes
 
-システムプロパティの`run.mode`によって実行モードを指定します.
-> **Note :** デフォルトでは`dev`が設定されています.
+A running mode is defined by setting system property `run.mode`, and you can separate database configuration.
+> **Note :** default value is `dev`.
 
-## 設定の定義方法
+## Configuration file
 
-scala-activverecord は [BoneCP] でDB管理を行なっています.
+Configuration file named `application.conf`, located on classpath (e.g. `src/main/resources/application.conf`),
+and written in [HOCON] format.
 
-設定を定義する場合, クラスパス上の `application.conf` に記述します. (例: `src/main/resources/application.conf`)
+### activerecord.conf example
 
-`[実行モード].[設定名] = [設定値]` の形式で記述します.
-
-> **Note :** 設定形式は [HOCON] 形式です.
-
-### activerecord.conf 設定例
+The format is `[running mode].[setting key] = [setting value]`.
 
 ```scala
 dev {
@@ -39,6 +36,8 @@ test {
 }
 ```
 
+If you set system property "run.mode" test, H2 JDBC driver is used.
+
 ### 設定可能項目
 
 設定可能項目は以下の通りです.
@@ -53,3 +52,5 @@ password | 文字列 | DB接続パスワード     | (なし)
 partitionCount | 整数値 | BoneCP partitionCount | (なし)
 maxConnectionsPerPartition | 整数値 | BoneCP maxConnectionsPerPartition | (なし) 
 minConnectionsPerPartition | 整数値 | BoneCP minConnectionsPerPartition| (なし)
+
+> **Note :** JDBC datasource is managed by [BoneCP].
