@@ -1,21 +1,19 @@
 # Getting Started
 
-## scala-activerecord について
+## Library dependencies
+ 
+The latest version of scala-activerecord is `0.1-SNAPSHOT`.
 
-- 現在のバージョンは `0.1-SNAPSHOT` です.
-- サポートしている Scala バージョンは `2.9.1` です.
+### Simple Build Tool (SBT)
 
-## 導入方法
-
-### Simple Build Tool (SBT) の場合
-
-build.sbt に対して以下を記述します.
-> **Note :** 使用するロギングツールは何でも構いませんが, 依存関係に含めておく必要があります.
+Add the following settings in `build.sbt` or `project/Build.scala`.
+> **Note :** SLF4J and JDBC driver are optional.
 
 ```scala
 libraryDependencies ++= Seq(
   "com.github.aselab" % "scala-activerecord" % "0.1-SNAPSHOT",
-  "org.slf4j" % "slf4j-nop" % "1.6.4"
+  "org.slf4j" % "slf4j-nop" % "1.6.4", // other options are: slf4j-simple, logback-classic, etc...
+  "com.h2database" % "h2" % "1.3.157" // See Supported databases, below.
 )
 
 resolvers ++= Seq(
@@ -24,17 +22,9 @@ resolvers ++= Seq(
 )
 ```
 
-また, 以下のようなDBドライバの依存関係を使用するDBに合わせて適宜追加します.
+### Maven
 
-```scala
-val mysqlDriver = "mysql" % "mysql-connector-java" % "5.1.10"
-val posgresDriver = "postgresql" % "postgresql" % "8.4-701.jdbc4"
-val h2Driver = "com.h2database" % "h2" % "1.3.157"
-```
-
-### Maven の場合
-
-pom.xml に対して以下を記述します.
+Add the following settings in pom.xml.
 
 ```xml
 <dependencies>
@@ -47,6 +37,11 @@ pom.xml に対して以下を記述します.
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-nop</artifactId>
     <version>1.6.4</version>
+  </dependency>
+  <dependency>
+    <groupId>com.h2database</groupId>
+    <artifactId>h2</artifactId>
+    <version>1.3.157</version>
   </dependency>
 </dependencies>
 ...
@@ -62,4 +57,27 @@ pom.xml に対して以下を記述します.
     <url>http://repo.typesafe.com/typesafe/releases/</url>
   </repository>
 </repositories>
+```
+
+## Supported databases
+
+### H2 (default)
+
+dependency:
+```scala
+"com.h2database" % "h2" % "1.3.157"
+```
+
+### MySQL
+
+dependency:
+```scala
+"mysql" % "mysql-connector-java" % "5.1.10"
+```
+
+### PostgreSQL
+
+dependency:
+```scala
+"postgresql" % "postgresql" % "8.4-701.jdbc4"
 ```
