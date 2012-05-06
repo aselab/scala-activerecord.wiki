@@ -10,13 +10,42 @@ The companion object, extends `com.github.aselab.activerecord.ActiveRecordCompan
 > **Note :** `T` is a type of corresponding ActiveRecord class
 
 ```scala
-package models
-
 import com.github.aselab.activerecord._
 
 case class Person(var name: String, var age: Int) extends ActiveRecord
 
 object Person extends ActiveRecordCompanion[Person]
+```
+
+## Defining schema
+
+A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
+> **Note :**  Its fully qualified class name must be written in `activerecord.conf`. ([[Database Settings]])
+
+### Adding table definition
+
+Declare a val field with `table[T]` in the schema object.
+> **Note :** `T` is a type of ActiveRecord classes
+
+```scala
+import com.github.aselab.activerecord._
+
+object Tables extends ActiveRecordTables {
+  val people = table[Person]
+  // You can also specify its table name. Default is the same name as its class.
+  // val people = table[Person]("other_table_name")
+}
+```
+
+### Initializing and finalizing schema
+
+You must call `initialize` method of the schema object before using model classes.
+And then you should call `cleanup` method to release all resources.
+
+```scala
+Tables.initialze
+...
+Tables.cleanup
 ```
 
 ## Basic operations
@@ -69,6 +98,18 @@ person.delete
 Person.deleteAll
 ```
 
-## Transaction (Squeryl)
+## Transaction
 
-ToDo
+The `transaction` and `inTransaction` functions are available.
+
+```scala
+import com.github.aselab.activerecord.dsl._
+
+inTransaction {
+  // transactional code block is here
+}
+```
+
+`transaction` causes a new transaction to begin and commit after the block’s execution, or rollback if an exception occurs. Invoking a transaction always cause a new one to be created, even if called in the context of an existing transaction.
+
+`inTransaction` will create a new transaction if none is in progress and commit it upon completion or rollback on exceptions. If a transaction already exists, it has no effect, the block will execute in the context of the existing transaction. The commit/rollback is handled in this case by the parent transaction block.
