@@ -5,4 +5,4 @@
 * [[Getting Started]]
 * [[Database Settings]]
 * [[Using Models]]
-* [[Defining Schema]]
+* [[Relations]]

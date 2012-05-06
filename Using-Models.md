@@ -48,6 +48,10 @@ Tables.initialze
 Tables.cleanup
 ```
 
+### Columns Attributes (Squeryl)
+
+ToDo
+
 ## Basic operations
 
 ### Create
