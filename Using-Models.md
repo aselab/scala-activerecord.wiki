@@ -1,67 +1,74 @@
 # Using Models
 
-## モデル定義方法
+## Defining models
 
-`com.github.aselab.activerecord.ActiveRecord` を継承したケースクラスと, 
-そのモデル型をパラメータに取る `com.github.aselab.activerecord.ActiveRecordCompanion[T]` 型の
-コンパニオンオブジェクトを定義します.
+A pair of a case class and its companion object is mapped to a database table.
+
+The case class, extends `com.github.aselab.activerecord.ActiveRecord`, corresponds to records in the table and provides CRUD logic, etc.
+
+The companion object, extends `com.github.aselab.activerecord.ActiveRecordCompanion[T]`, corresponds to the table and provides query logic, etc.
+> **Note :** `T` is a type of corresponding ActiveRecord class
 
 ```scala
 package models
 
 import com.github.aselab.activerecord._
 
-case class User(var name: String, var age: Int) extends ActiveRecord
+case class Person(var name: String, var age: Int) extends ActiveRecord
 
-object User extends ActiveRecordCompanion[User]
+object Person extends ActiveRecordCompanion[Person]
 ```
 
-## 基本的なCRUD操作について
-
-上記の `User` モデルを使用して, 基本的なCRUD操作を行う例を示します.
+## Basic operations
 
 ### Create
 
 ```scala
-User("you", 15).save
+Person("person1", 15).save
 ```
 
-### Read
+### Find
 
 ```scala
-User.findBy("name", "you").head                      // => User("you", 15)
-User.findBy("name", "you").headOption                // => Some(User("you", 15))
-User.findBy("name", "me").headOption                 // => None
-User.findBy("age", 15).toList                        // => List(User("you", 15))
-User.findBy(("name", "you"), ("age", 15)).headOption // => Some(User("you", 15))
-User.where(_.age gte 10).toList                      // => List(User("you", 15))
-User.all.toList                                      // => List(User("you", 15))
+Person.findBy("name", "person1")                      // => Some(Person("person1", 15))
+Person.findBy("name", "not exists").                  // => None
+Person.findBy("name" -> "person1", "age" -> 15)       // => Some(Person("person1", 15))
+Person.where(_.age gte 10).toList                     // => List(Person("person1", 15))
+Person.all.toList                                     // => List(Person("person1", 15))
 ```
 
 ### Update
 
+The fields should be declared as var.
+
 ```scala
-val user = User.findBy("name", "you").head
-user.name = "new_user"
-user.age = 21
-user.save
+val person = Person.findBy("name", "person1").get
+person.name = "new name"
+person.age = 21
+person.save
+```
+
+If you want to make it immutable, you should declare all fields as constructor arguments and use auto generated copy method of the case class.
+> **Note :** You must also declare `override val id` because `id` field is declared in base class.
+
+```scala
+case class Person(name: String, age: Int, override val id: Long = 0) extends ActiveRecord
+
+val person = Person.findBy("name", "person1").get
+person.copy(name = "new name", age = 21).save
 ```
 
 ### Delete
 
 ```scala
-// Delete single user
-val user = User.all.head
-user.delete
+// Delete single record
+val person = Person.findBy("name", "person1").get
+person.delete
 
-// Delete all users
-User.deleteAll
+// Delete all records
+Person.deleteAll
 ```
 
 ## Transaction (Squeryl)
 
-pending
-
-## Methods
-
-pending
+ToDo
