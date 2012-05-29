@@ -20,7 +20,7 @@ object Person extends ActiveRecordCompanion[Person]
 ## Defining schema
 
 A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
-> **Note :**  Its fully qualified class name must be written in `activerecord.conf`. ([[Database Settings]])
+> **Note :**  Its fully qualified class name must be written in `application.conf`. ([[Database Settings]])
 
 ### Adding table definition
 
