@@ -6,3 +6,5 @@
 * [[Database Settings]]
 * [[Using Models]]
 * [[Relations]]
+* [[Validations]]
+* [[Callbacks]]
