@@ -18,7 +18,7 @@ libraryDependencies ++= Seq(
 
 resolvers ++= Seq(
   "aselab repo" at "http://aselab.github.com/maven/",
-  "typesafe repo" at "http://repo.typesafe.com/typesafe/releases/"
+  Classpaths.typesafeResolver
 )
 ```
 
