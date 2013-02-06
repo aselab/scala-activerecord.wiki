@@ -17,6 +17,25 @@ case class Person(var name: String, var age: Int) extends ActiveRecord
 object Person extends ActiveRecordCompanion[Person]
 ```
 
+## Mapping fields for Columns
+
+By default, each field is mapped to a column in the database, where the convention for column names is all lower case separated by underscores. (For example `createdDate` maps onto a column `created_date`.)
+
+It is possible to override a field’s column name with the `com.github.aselab.activerecord.dsl.Column` annotation. For example to change the name you can do:
+
+```scala
+import com.github.aselab.activerecord._
+import dsl._
+import java.util.Date
+
+case class Group(
+  var name: String,
+  @Column("CreatedDate") createdDate: Date
+) extends ActiveRecord
+
+object Group extends ActiveRecordCompanion[Group]
+```
+
 ## Defining schema
 
 A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
@@ -47,10 +66,6 @@ Tables.initialze
 ...
 Tables.cleanup
 ```
-
-### Columns Attributes (Squeryl)
-
-ToDo
 
 ## Basic operations
 
