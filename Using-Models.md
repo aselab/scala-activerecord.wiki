@@ -66,16 +66,16 @@ Bar(None).save  // => OK
 
 ### Available field types
 
-- scala.Predef.String
-- scala.Predef.Boolean
-- scala.Int
-- scala.Long
-- scala.Float
-- scala.Double
-- scala.math.BigDecimal
-- java.sql.Timestamp
-- java.util.Date
-- java.util.UUID
+- `String`
+- `Boolean`
+- `Int`
+- `Long`
+- `Float`
+- `Double`
+- `BigDecimal`
+- `java.sql.Timestamp`
+- `java.util.Date`
+- `java.util.UUID`
 
 ## Defining schema
 
