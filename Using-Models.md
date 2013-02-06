@@ -64,6 +64,19 @@ Foo(null).save  // => throws Exception 'NULL not allowed for column "FOO";'
 Bar(None).save  // => OK
 ```
 
+### Available field types
+
+- scala.Predef.String
+- scala.Predef.Boolean
+- scala.Int
+- scala.Long
+- scala.Float
+- scala.Double
+- scala.math.BigDecimal
+- java.sql.Timestamp
+- java.util.Date
+- java.util.UUID
+
 ## Defining schema
 
 A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
