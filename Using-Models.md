@@ -1,3 +1,5 @@
+[Squeryl]: http://squeryl.org/schema-definition.html
+
 # Using Models
 
 ## Defining models
@@ -17,9 +19,9 @@ case class Person(var name: String, var age: Int) extends ActiveRecord
 object Person extends ActiveRecordCompanion[Person]
 ```
 
-## Mapping fields for Columns
+### Mapping fields for Columns
 
-By default, each field is mapped to a column in the database, where the convention for column names is all lower case separated by underscores. (For example `createdDate` maps onto a column `created_date`.)
+By default, each field is mapped to a column in the database, where the convention for column names is all lower case separated by underscores. (i.e.`createdDate` maps onto a column `created_date`.)
 
 It is possible to override a field’s column name with the `com.github.aselab.activerecord.dsl.Column` annotation. For example to change the name you can do:
 
@@ -53,6 +55,28 @@ object Tables extends ActiveRecordTables {
   val people = table[Person]
   // You can also specify its table name. Default is the same name as its class.
   // val people = table[Person]("other_table_name")
+}
+```
+
+### Columns attributes
+
+> **Note :** More information is available in the [Squeryl] manual.
+
+Table column properties (unique, index, auto_increment etc.) are also defined `table[T]`.
+
+For example to change the column attributes you can do:
+
+```scala
+import com.github.aselab.activerecord._
+import dsl._
+
+object Tables extends ActiveRecordTables {
+  val people = table[Person]
+
+  on(people)(t => declare(
+    t.name is(unique, indexed("idxPeopleName"), dbType("varchar(255)")),
+    t.age  is(indexed)
+  ))
 }
 ```
 
