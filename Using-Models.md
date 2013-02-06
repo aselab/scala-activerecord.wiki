@@ -38,6 +38,32 @@ case class Group(
 object Group extends ActiveRecordCompanion[Group]
 ```
 
+### Nullable columns are mapped with Option[] fields
+
+> **Note :** More information is available in the [Squeryl] manual.
+
+The default (and strongly recommended) way of mapping nullable columns to fields is with the Option[] type.
+
+If you use Scala ActiveRecord to create (or generate) your table schema, all fields have a not null constraint, and Option[] fields are nullable.
+
+```scala
+import com.github.aselab.activerecord._
+import dsl._
+
+case class Foo(var foo: String) extends ActiveRecord
+
+object Foo extends ActiveRecordCompanion[Foo]
+
+case class Bar(var bar: Option[String]) extends ActiveRecord
+
+object Bar extends ActiveRecordCompanion[Bar]
+
+...
+
+Foo(null).save  // => throws Exception 'NULL not allowed for column "FOO";'
+Bar(None).save  // => OK
+```
+
 ## Defining schema
 
 A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
