@@ -12,13 +12,12 @@ Add the following settings in `build.sbt` or `project/Build.scala`.
 ```scala
 libraryDependencies ++= Seq(
   "com.github.aselab" % "scala-activerecord" % "0.2-SNAPSHOT",
-  "org.slf4j" % "slf4j-nop" % "1.6.6", // other options are: slf4j-simple, logback-classic, etc...
-  "com.h2database" % "h2" % "1.3.168" // See Supported databases, below.
+  "org.slf4j" % "slf4j-nop" % "1.7.2", // other options are: slf4j-simple, logback-classic, etc...
+  "com.h2database" % "h2" % "1.3.170" // See Supported databases, below.
 )
 
 resolvers ++= Seq(
-  "aselab repo" at "http://aselab.github.com/maven/",
-  Classpaths.typesafeResolver
+  "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
 )
 ```
 
@@ -36,25 +35,20 @@ Add the following settings in pom.xml.
   <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-nop</artifactId>
-    <version>1.6.6</version>
+    <version>1.7.2</version>
   </dependency>
   <dependency>
     <groupId>com.h2database</groupId>
     <artifactId>h2</artifactId>
-    <version>1.3.168</version>
+    <version>1.3.170</version>
   </dependency>
 </dependencies>
 ...
 <repositories>
   <repository>
-    <id>aselab.github.com</id>
-    <name>aselab repo</name>
-    <url>http://aselab.github.com/maven/</url>
-  </repository>
-  <repository>
-    <id>repo-releases.typesafe.com</id>
-    <name>typesafe repo</name>
-    <url>http://repo.typesafe.com/typesafe/releases/</url>
+    <id>wicketstuff-core-snapshots</id>
+    <name>Sonatype Nexus Snapshots</name>
+    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
   </repository>
 </repositories>
 ```
@@ -65,7 +59,7 @@ Add the following settings in pom.xml.
 
 sbt dependency:
 ```scala
-"com.h2database" % "h2" % "1.3.168"
+"com.h2database" % "h2" % "1.3.170"
 ```
 
 [[Database Settings]]:
@@ -78,7 +72,7 @@ jdbcurl = jdbc:h2:mem:activerecord
 
 sbt dependency:
 ```scala
-"mysql" % "mysql-connector-java" % "5.1.21"
+"mysql" % "mysql-connector-java" % "5.1.22"
 ```
 
 [[Database Settings]]:
