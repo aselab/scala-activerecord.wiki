@@ -77,6 +77,40 @@ Bar(None).save  // => OK
 - `java.util.Date`
 - `java.util.UUID`
 
+## Automatic timestamping
+
+### Timestamps
+
+With mixin `Timestamps` trait, automatically timestamps create and update operations.
+
+(The timestamp table columns are `created_at` and `updated_at`. In model, `createdAt`, `updatedAt`)
+
+```scala
+case class Foo(var foo: String) extends ActiveRecord with Timestamps
+
+object Foo extends ActiveRecordCompanion[Foo]
+
+// val foo = Foo("foo").create
+// foo.createdAt // => created Timestamp
+// foo.updatedAt // => updated Timestamp
+```
+
+### Datestamps
+
+With mixin `Datestamps` trait, automatically timestamps create and update operations.
+
+(The datestamp table columns are `created_on` and `updated_on`. In model, `createdOn`, `updatedOn`)
+
+```scala
+case class Foo(var foo: String) extends ActiveRecord with Datestamps
+
+object Foo extends ActiveRecordCompanion[Foo]
+
+// val foo = Foo("foo").create
+// foo.createdOn // => created Date
+// foo.updatedOn // => updated Date
+```
+
 ## Defining schema
 
 A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
