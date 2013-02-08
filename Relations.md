@@ -9,31 +9,48 @@ It is not supported yet.
 ### One-to-Many
 
 ```scala
+package sample01
+
+import com.github.aselab.activerecord._
+import dsl._
+
 object Tables extends ActiveRecordTables {
   val users = table[User]
   val groups = table[Group]
-
-  // Declare oneToMany relation between tables.
-  // Make sure the first argument is "one" side, the second is "many" side.
-  val groupToUsers = oneToMany(groups, users)
 }
 
-case class User(name: String) extends ActiveRecord {
+case class User(name: String, isAdmin: Boolean = false) extends ActiveRecord {
+  val groupId: Option[Long] = None
   // ManyToOne relation 
   lazy val group = belongsTo[Group]
-
-  // Many side model must declare foreign key field.
-  // Naming convension is className(camel case) + "Id"
-  val groupId: Long = 0
 }
 
 case class Group(name: String) extends ActiveRecord {
   // OneToMany relation
   lazy val users = hasMany[User]
+  // only admin users relation
+  lazy val adminUsers = hasMany[User](conditions = Map("isAdmin" -> true))
 }
 
 object User extends ActiveRecordCompanion[User]
 object Group extends ActiveRecordCompanion[Group]
+
+object OneToManySample extends App {
+  Tables.initialize(Map("schema" -> "sample01.Tables"))
+
+  val user1 = User("user1").create
+  val user2 = User("user2").create
+  val group1 = Group("group1").create
+  val group2 = Group("group2").create
+  group1.users << user1
+  group1.adminUsers << user2
+
+  println(group1.users.toList) // => List(User("user1", false), User("user2", true))
+  println(user1.group.orNull)  // => Group("group1")
+  println(user2.isAdmin)       // => true
+
+  Tables.cleanup
+}
 ```
 
 ### Many-to-Many
@@ -41,13 +58,14 @@ object Group extends ActiveRecordCompanion[Group]
 #### HABTM relationship
 
 ```scala
+package sample02
+
+import com.github.aselab.activerecord._
+import dsl._
+
 object Tables extends ActiveRecordTables {
   val users = table[User]
   val groups = table[Group]
-
-  // Declare manyToMany relation between tables.
-  // Intermediate table is created automatically.
-  val usersToGroups = manyToMany(users, groups)
 }
 
 case class User(name: String) extends ActiveRecord {
@@ -62,56 +80,59 @@ case class Group(name: String) extends ActiveRecord {
 
 object User extends ActiveRecordCompanion[User]
 object Group extends ActiveRecordCompanion[Group]
+
+object HasAndBelongsToManySample extends App {
+  Tables.initialize(Map("schema" -> "sample02.Tables"))
+
+  val user1 = User("user1").create
+  val user2 = User("user2").create
+  val group1 = Group("group1").create
+  val group2 = Group("group2").create
+
+  user1.groups := List(group1, group2)
+
+  println(user1.groups.toList) // => List(Group("group1"), Group("group2"))
+  println(group1.users.toList) // => List(User("user1"))
+
+  Tables.cleanup
+}
 ```
 
 #### hasManyThrough relationship
 
 ```scala
+package sample03
+
+import com.github.aselab.activerecord._
+import dsl._
+
 object Tables extends ActiveRecordTables {
   val users = table[User]
   val projects = table[Project]
   val roles = table[Role]
   val memberships = table[Membership]
-
-  // Declare manyToMany relation between tables.
-  // The middle argument is intermediate table.
-  val projectsToUsers = manyToMany(projects, memberships, users)
-
-  // Other relations
-  val projectToMemberships = oneToMany(projects, memberships)
-  val userToMemberships = oneToMany(users, memberships)
-  val roleToMemberships = oneToMany(roles, memberships)
 }
 
 case class User(name: String) extends ActiveRecord {
-  // ManyToMany(hasManyThrough) relation 
-  lazy val projects = hasManyThrough[Project, Membership]
-
   lazy val memberships = hasMany[Membership]
+
+  // ManyToMany(hasManyThrough) relation 
+  lazy val projects = hasManyThrough[Project, Membership](memberships)
 }
 
 case class Project(name: String) extends ActiveRecord {
-  // ManyToMany(hasManyThrough) relation
-  lazy val users = hasManyThrough[User, Membership]
-
   lazy val memberships = hasMany[Membership]
+
+  // ManyToMany(hasManyThrough) relation
+  lazy val users = hasManyThrough[User, Membership](memberships)
 }
 
 case class Role(name: String) extends ActiveRecord {
   lazy val memberships = hasMany[Membership]
 }
 
-// Intermediate table's model must extend IntermediateRecord instead of ActiveRecord.
-case class Membership() extends IntermediateRecord {
-  // IntermediateRecord must define id with composite keys.
-  def id = compositeKey(projectId, userId)
-
-  // Declare foreign keys
-  val userId: Long = 0
-  val projectId: Long = 0
-  val roleId: Long = 0
-
-  // relations
+// Intermediate table's model
+case class Membership(userId: Long, projectId: Long, roleId: Option[Long] = None) extends ActiveRecord {
   lazy val user = belongsTo[User]
   lazy val project = belongsTo[Project]
   lazy val role = belongsTo[Role]
@@ -120,7 +141,23 @@ case class Membership() extends IntermediateRecord {
 object User extends ActiveRecordCompanion[User]
 object Project extends ActiveRecordCompanion[Project]
 object Role extends ActiveRecordCompanion[Role]
+object Membership extends ActiveRecordCompanion[Membership]
 
-// IntermediateRecord's companion object must extend IntermediateRecordCompanion
-object Membership extends IntermediateRecordCompanion[Membership]
+object HasManyThroughSample extends App {
+  Tables.initialize(Map("schema" -> "sample03.Tables"))
+
+  val user1 = User("user1").create
+  val user2 = User("user2").create
+  val role1 = Role("role1").create
+  val role2 = Role("role2").create
+  val project1 = Project("project1").create
+  val project2 = Project("project2").create
+
+  // TODO:
+  // val membership = user1.projects.assign(project1)
+  // membership.role := Role("aaa")
+  // membership.save
+
+  Tables.cleanup
+}
 ```
