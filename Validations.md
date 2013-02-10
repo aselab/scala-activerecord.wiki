@@ -1,20 +1,21 @@
+## Available validations by default
 
-Annotation | Arguments |  Description 
+Annotation | Arguments |  Description
 ---------|--------|--------
-@Required | |文字列が空白文字でない、またはnullでないことを検証する
-@Length | min = 0, max = Integer.MAX_NUM|文字列の長さがmin以上max以下かどうかを検証する
-@Range | min = Double.NEGATIVE_INFINITY, max = Double.POSITIVE_INFINITY|数値がmin以上max以下かどうかを検証する
-@Accepted | |値が真かどうか検証する
-@Email | |文字列がEmail形式かどうか検証する
-@Unique | |値がユニークかどうか検証する
-@NumberEnum | value |数値配列valueに含まれているかどうかを検証する
-@StringEnum | value |文字列配列valueに含まれているかどうかを検証する
-@Format| value |正規表現valueにマッチするかどうかを検証する
-@Confirmation| value = "" |指定したフィールド名+Confirmationのフィールドの値とと同じ値が格納されているかどうか検証する
+@Required | |Check for null or empty or white space only string.
+@Length | min = 0, max = Integer.MAX_NUM|Check for string length between `min` to `max`.
+@Range | min = Double.NEGATIVE_INFINITY, max = Double.POSITIVE_INFINITY|Check for numeric value between `min` to `max`.
+@Accepted | |Check for value is `true`.
+@Email | |Check for string is e-mail formatted.
+@Unique | |Check for the unique field value in DB.
+@NumberEnum | value |Check if a numeric array `value` contains field value.
+@StringEnum | value |Check if a string array `value` contains field value.
+@Format| value |Check if a regular expression `value` matches field value.
+@Confirmation| value = "" |Check if the same value is set in the field name of `value`, and with a `_confirmation` suffix field.
 
 - message
 - on
 
-###カスタムバリデーション作成方法
+## How to create the custom validation
 
 TODO
