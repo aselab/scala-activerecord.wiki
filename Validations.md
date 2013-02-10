@@ -1,6 +1,6 @@
 ## Available validations by default
 
-Annotation | Arguments |  Description
+Annotation | Arguments |  Validation
 ---------|--------|--------
 @Required | |Check for null or empty or white space only string.
 @Length | min = 0, max = Integer.MAX_NUM|Check for string length between `min` to `max`.
