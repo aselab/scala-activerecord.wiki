@@ -21,7 +21,7 @@ object Tables extends ActiveRecordTables {
 
 case class User(name: String, isAdmin: Boolean = false) extends ActiveRecord {
   val groupId: Option[Long] = None
-  // ManyToOne relation 
+  // ManyToOne relation
   lazy val group = belongsTo[Group]
 }
 
@@ -159,5 +159,50 @@ object HasManyThroughSample extends App {
   // membership.save
 
   Tables.cleanup
+}
+```
+
+## `hasMany` Association Reference
+
+### Options for `hasMany`
+
+The `hasMany` association supports these options (now available):
+
+- conditions
+- forignKey
+
+#### condtions
+
+The `conditions` option lets you specify the conditions that the associated object must meet via `Map[String, Any]`.
+
+```scala
+case class User(name: String, isAdmin: Boolean = false) extends ActiveRecord {
+  val groupId: Option[Long] = None
+  lazy val group = belongsTo[Group]
+}
+
+case class Group(name: String) extends ActiveRecord {
+  lazy val adminUsers = hasMany[User](conditions = Map("isAdmin" -> true))
+}
+```
+
+If you use `:conditions` option, then record creation via this association will be automatically assign.
+
+```scala
+group.adminUsers << user    // => user.isAdmin == true
+```
+
+#### foreignKey
+
+By convention, Scala ActiveRecord assumes that the column used to hold the foreign key on the other model is the name of this model with the suffix `_id` added. The `foreignKey` option lets you set the name of the foreign key directly:
+
+```scala
+case class User(name: String) extends ActiveRecord {
+  val personId : Option[Long] = None
+  lazy val group = belongsTo[Group]
+}
+
+case class Group(name: String) extends ActiveRecord {
+  lazy val users = hasMany[User](forignKey = "person_id")
 }
 ```
