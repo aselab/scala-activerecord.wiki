@@ -4,16 +4,16 @@
 
 The following methods trigger validations, and will save the object to the database only if the object is valid:
 
-- create
-- save
-- validate
-- saveEither
+- `create`
+- `save`
+- `validate`
+- `saveEither`
 
 ### Skipping validation methods
 
 The following methods skip validations, and will save the object to the database regardless of its validity. They should be used with caution.
 
-- saveWithoutValidation
+- `saveWithoutValidation`
 
 ### `errors` collection
 
@@ -33,7 +33,7 @@ println(user.errors.messges) // => Seq("Name is required")
 println(user.errors("name").isEmpty) // => false
 ```
 
-### saveEither
+### `saveEither`
 
 If you want to the functional error handling, you can use `saveEither`.
 
