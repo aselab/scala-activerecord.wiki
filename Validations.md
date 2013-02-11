@@ -1,6 +1,6 @@
 ## Validations overview
 
-### validation methods
+### Validation methods
 
 The following methods trigger validations, and will save the object to the database only if the object is valid:
 
