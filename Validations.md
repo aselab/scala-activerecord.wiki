@@ -15,7 +15,7 @@ The following methods skip validations, and will save the object to the database
 
 - saveWithoutValidation
 
-### errors collection
+### `errors` collection
 
 After validations, any errors found can be accessed through the `errors` instance method, which returns a collection of errors.
 By definition, an object is valid if this collection is empty after running validations.
