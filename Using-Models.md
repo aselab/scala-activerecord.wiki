@@ -21,7 +21,7 @@ object Person extends ActiveRecordCompanion[Person]
 
 ### Mapping fields for Columns
 
-By default, each field is mapped to a column in the database, where the convention for column names is all lower case separated by underscores. (i.e.`createdDate` maps onto a column `created_date`.)
+By default, each field is mapped to a column in the database, where the convention for column names is all lower case separated by underscores. (e.g.`createdDate` maps onto a column `created_date`.)
 
 It is possible to override a field’s column name with the `com.github.aselab.activerecord.dsl.Column` annotation. For example to change the name you can do:
 
