@@ -1,6 +1,58 @@
-## Validation overview
+## Validations overview
 
-TODO
+### validation methods
+
+The following methods trigger validations, and will save the object to the database only if the object is valid:
+
+- create
+- save
+- validate
+- saveEither
+
+### Skipping validation methods
+
+The following methods skip validations, and will save the object to the database regardless of its validity. They should be used with caution.
+
+- saveWithoutValidation
+
+### errors collection
+
+After validations, any errors found can be accessed through the `errors` instance method, which returns a collection of errors.
+By definition, an object is valid if this collection is empty after running validations.
+
+To verify whether or not a particular attribute of an object is valid, you can use `errors#apply(attribute)` or `errors.get(attribute)`.
+
+```scala
+case class User(@Required name: String) extends ActiveRecord
+object User extends ActiveRecordCompanion[User]
+
+val user = User("").create
+println(user.isValid) // => false
+println(user.hasErrors) // => true
+println(user.errors.messges) // => Seq("Name is required")
+println(user.errors("name").isEmpty) // => false
+```
+
+### saveEither
+
+If you want to the functional error handling, you can use `saveEither`.
+
+```scala
+case class User(@Required name: String) extends ActiveRecord
+object User extends ActiveRecordCompanion[User]
+
+User("john").saveEither match {
+  case Right(user) => println(user.name)
+  case Left(errors) => println(errors.messages)
+}
+// => "john"
+
+User("").saveEither match {
+  case Right(user) => println(user.name)
+  case Left(errors) => println(errors.messages)
+}
+// => "Name is required"
+```
 
 ## Built-in validations
 
@@ -29,7 +81,7 @@ The default error messages are defined by [activerecord.properties](https://gith
 #### `message`
 
 The `message` option is a string type. This option lets you specify the message that will be added to the `com.github.aselab.activerecord.Errors` collection when validation fails.
-> **Note :** Can also be set the resource file. (e.g.: `src/main/resources/activerecord_en.properties`)
+> **Note :** Can also be set the i18n resource file. (e.g.: `src/main/resources/activerecord_en.properties`)
 
 ```scala
 case class User(@Required(message="custom message") name: String) extends ActiveRecord
