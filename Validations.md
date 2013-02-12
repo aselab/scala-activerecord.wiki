@@ -35,7 +35,7 @@ println(user.errors("name").isEmpty) // => false
 
 ### `saveEither`
 
-If you want to the functional error handling, you can use `saveEither`.
+If you want to be the functional error handling, you can use `saveEither`.
 
 ```scala
 case class User(@Required name: String) extends ActiveRecord
