@@ -20,7 +20,7 @@ The following methods skip validations, and will save the object to the database
 After validations, any errors found can be accessed through the `errors` instance method, which returns a collection of errors.
 By definition, an object is valid if this collection is empty after running validations.
 
-To verify whether or not a particular attribute of an object is valid, you can use `errors#apply(attribute)` or `errors.get(attribute)`.
+To verify whether or not a particular attribute of an object is valid, you can use `errors#apply(attribute)` or `errors#get(attribute)`.
 
 ```scala
 case class User(@Required name: String) extends ActiveRecord
