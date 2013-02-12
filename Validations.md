@@ -110,6 +110,10 @@ case class Person(@Required(on="update") name: String) extends ActiveRecord
 case class Group(@Required(on="save") name: String) extends ActiveRecord
 ```
 
+## I18n translator support
+
+TODO
+
 ## How to create the custom validation
 
 TODO
