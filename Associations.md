@@ -1,4 +1,23 @@
-# Relations
+# Associations
+
+## Associations overview
+
+### Associations methods
+
+- `where`
+- `assign`
+- `<<`
+- `associate`
+- `:=`
+- `toOption`
+
+### Cache control
+
+TODO
+
+### Eager loading
+
+TODO
 
 ## Defining Relations
 
