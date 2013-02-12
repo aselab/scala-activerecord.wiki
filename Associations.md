@@ -19,7 +19,7 @@ TODO
 
 TODO
 
-## Defining Relations
+## Defining Associations
 
 ### One-to-One
 
@@ -40,14 +40,14 @@ object Tables extends ActiveRecordTables {
 
 case class User(name: String, isAdmin: Boolean = false) extends ActiveRecord {
   val groupId: Option[Long] = None
-  // ManyToOne relation
+  // ManyToOne association
   lazy val group = belongsTo[Group]
 }
 
 case class Group(name: String) extends ActiveRecord {
-  // OneToMany relation
+  // OneToMany association
   lazy val users = hasMany[User]
-  // only admin users relation
+  // only admin users association
   lazy val adminUsers = hasMany[User](conditions = Map("isAdmin" -> true))
 }
 
@@ -74,7 +74,7 @@ object OneToManySample extends App {
 
 ### Many-to-Many
 
-#### HABTM relationship
+#### HABTM association
 
 ```scala
 package sample02
@@ -88,12 +88,12 @@ object Tables extends ActiveRecordTables {
 }
 
 case class User(name: String) extends ActiveRecord {
-  // ManyToMany(HABTM) relation 
+  // ManyToMany(HABTM) association 
   lazy val groups = hasAndBelongsToMany[Group]
 }
 
 case class Group(name: String) extends ActiveRecord {
-  // ManyToMany(HABTM) relation
+  // ManyToMany(HABTM) association
   lazy val users = hasAndBelongsToMany[User]
 }
 
@@ -117,7 +117,7 @@ object HasAndBelongsToManySample extends App {
 }
 ```
 
-#### hasManyThrough relationship
+#### hasManyThrough association
 
 ```scala
 package sample03
@@ -135,14 +135,14 @@ object Tables extends ActiveRecordTables {
 case class User(name: String) extends ActiveRecord {
   lazy val memberships = hasMany[Membership]
 
-  // ManyToMany(hasManyThrough) relation 
+  // ManyToMany(hasManyThrough) association 
   lazy val projects = hasManyThrough[Project, Membership](memberships)
 }
 
 case class Project(name: String) extends ActiveRecord {
   lazy val memberships = hasMany[Membership]
 
-  // ManyToMany(hasManyThrough) relation
+  // ManyToMany(hasManyThrough) association
   lazy val users = hasManyThrough[User, Membership](memberships)
 }
 
@@ -213,7 +213,7 @@ group.adminUsers << user    // => user.isAdmin == true
 
 #### foreignKey
 
-By convention, Scala ActiveRecord assumes that the column used to hold the foreign key on the other model is the name of this model with the suffix `_id` added. The `foreignKey` option lets you set the name of the foreign key directly:
+By convention, Scala ActiveRecord assumes that the column used to hold the foreign key on the other model is the name of this model with the suffix `Id` added. The `foreignKey` option lets you set the name of the foreign key directly:
 
 ```scala
 case class User(name: String) extends ActiveRecord {
@@ -222,6 +222,13 @@ case class User(name: String) extends ActiveRecord {
 }
 
 case class Group(name: String) extends ActiveRecord {
-  lazy val users = hasMany[User](forignKey = "person_id")
+  lazy val users = hasMany[User](forignKey = "personId")
 }
 ```
+
+### TODO 
+
+Override 
+- tableNameFromClass
+- tableNameFromClasses
+- foreignKeyFromClass
