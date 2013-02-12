@@ -5,6 +5,6 @@
 * [[Getting Started]]
 * [[Database Settings]]
 * [[Using Models]]
-* [[Relations]]
+* [[Associations]]
 * [[Validations]]
 * [[Callbacks]]
