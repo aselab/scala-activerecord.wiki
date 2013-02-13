@@ -88,8 +88,29 @@ val (adults, children) = Client.partition(_.age >= 20)
 
 ## Multiple objects finder
 
-### `findAllBy`
 ### `where`
+
+Using `Model.where(conditions)` finds records by `org.squeryl.dsl.ast.LogicalBoolean`. For example:
+
+```scala
+Clients.where(_.name === "john").toList
+Clients.where(_.name === "john").headOption
+Clients.where(c => c.name === "john" and c.age le 25).toList
+Clients.where(c => c.name === "john" and c.age.~ > 25).toList
+Clients.where(_.name === "john").where(_.age.~ > 25).toList
+Clients.where(_.name like "john%").toList
+```
+
+### `findAllBy`
+
+> **Note :** This method is not type-safe yet. Use the `Model#where` method instead.
+
+Using `Model.findByAll((key, value)*)` finds records by multiple fieldnames and values. For example:
+
+```scala
+val clients = Clients.findAllBy(("name", "john"), ("age", 25))
+// => found clients
+```
 
 ## Ordering
 
