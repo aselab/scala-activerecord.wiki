@@ -1,6 +1,6 @@
 ## Single object finder methods
 
-- find
+### `find`
 - findBy
 - head
 - headOption
