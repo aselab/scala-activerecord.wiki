@@ -101,6 +101,22 @@ Clients.where(_.name === "john").where(_.age.~ > 25).toList
 Clients.where(_.name like "john%").toList
 ```
 
+#### Dynamic where clause construction
+
+Using `inhibitWhen` from [Squery](http://squeryl.org/dynamic-queries.html).
+
+```scala
+// returns all clients if name == None
+def clients(name: Option[String]): List[Client] = {
+  Clients.where(_.name === name.inhibitWhen(name == None)).toList
+}
+
+// using .? operator
+def clients(name: Option[String]): List[Client] = {
+  Clients.where(_.name === name.?).toList
+}
+```
+
 ### `findAllBy`
 
 > **Note :** This method is not type-safe yet. Use the `Model#where` method instead.
