@@ -82,8 +82,8 @@ val client2 = Client.headOption
 val client3 = Client.lastOption
 // => Last Option[Client] or None
 
-val names = Client.map(_.name)
-// => All client names
+val (adults, children) = Client.partition(_.age >= 20)
+// => parts of clients
 ```
 
 ## Multiple objects finder
