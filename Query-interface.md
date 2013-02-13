@@ -136,10 +136,10 @@ val clients = Clients.findAllBy(("name", "john"), ("age", 25))
 To retrieve records from the database in a specific order, you can use the `orderBy` method:
 
 ```scala
-// simple order (use for 'asc' or 'desc')
+// simple order (use for 'asc' or 'desc'):
 Client.orderBy(_.name asc)
 
-// after other query (it's non-nested query!)
+// after other query (it's non-nested query!):
 Client.where(_.name === "john").orderBy(_.name desc)
 
 // ordering by multiple fields:
