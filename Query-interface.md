@@ -54,39 +54,37 @@ val john25 = Client.findBy(("name", "john"), ("age", 25))
 // => Some(Client("john", 25)) or None
 ```
 
-### `head`
-
-`Model.head` finds the first record instance.
-`Model.head` returns `null` if no matching record is found. For example:
-
-```scala
-val client = Client.head
-// => First client or null
-```
-
-### `headOption`
-
-`Model.headOption` finds the first record instance of an `Option`.
-`Model.headOption` returns `None` if no matching record is found. For example:
-
-```scala
-val client = Client.headOption
-// => First Option[Client] or None
-```
-
-### `last`
-
-`Model.last` finds the last record instance.
-`Model.last` returns `null` if no matching record is found. For example:
-
-```scala
-val client = Client.last
-// => Last client or null
-```
-
 ### Find or build a new object
 
 #### `findByOrCreate`
+
+> **Note :** This method is not type-safe yet.
+
+Using `Model.findByOrCreate(model, fields*)` returns either the record that already exists or the new record. For example:
+
+```scala
+val client = Client.findByOrCreate(Client("john", 25), "name", "age")
+// => found Client("john", 25) or created Client("john", 25)
+```
+
+## Using `Iterable` methods
+
+Defined implicit conversion from companion model `Model` to `scala.collection.Iterable`.
+For example:
+
+```scala
+val client1 = Client.head
+// => First client or java.util.NoSuchElementException
+
+val client2 = Client.headOption
+// => First Option[Client] or None
+
+val client3 = Client.lastOption
+// => Last Option[Client] or None
+
+val names = Client.map(_.name)
+// => All client names
+```
 
 ## Multiple objects finder
 
