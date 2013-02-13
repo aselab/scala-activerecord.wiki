@@ -120,6 +120,18 @@ val clients = Clients.findAllBy(("name", "john"), ("age", 25))
 
 ### `select`
 
+```scala
+Client.select(_.name)
+// => List[String]
+
+Client.select(u => (u.name, u.age))
+// => List[(String, Int)]
+
+// Arbitrary select expression on the database side
+Client.select(c => &("name:" || c.name || ", age:" || c.age)).toList
+// => List[String]
+```
+
 ## Limit and Offset
 
 ### `limit`
