@@ -148,6 +148,7 @@ object Tables extends ActiveRecordTables {
 
   on(people)(t => declare(
     t.name is(unique, indexed("idxPeopleName"), dbType("varchar(255)")),
+    t.name defaultsTo("defaultName"),
     t.age  is(indexed)
   ))
 }
