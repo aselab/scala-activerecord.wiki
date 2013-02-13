@@ -99,6 +99,7 @@ Clients.where(c => c.name === "john" and c.age le 25).toList
 Clients.where(c => c.name === "john" and c.age.~ > 25).toList
 Clients.where(_.name === "john").where(_.age.~ > 25).toList
 Clients.where(_.name like "john%").toList
+Clients.where(_.name regex ".*oh.*").toList
 ```
 
 #### Dynamic where clause construction
