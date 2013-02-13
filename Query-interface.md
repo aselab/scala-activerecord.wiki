@@ -150,11 +150,13 @@ Client.orderBy(_.name asc, _.age desc)
 
 ### `select`
 
+Query will return the `List[S]` from any legal Scala expression, you can use the `select` method:
+
 ```scala
-Client.select(_.name)
+Client.select(_.name).toList
 // => List[String]
 
-Client.select(u => (u.name, u.age))
+Client.select(u => (u.name, u.age)).toList
 // => List[(String, Int)]
 
 // Arbitrary select expression on the database side
