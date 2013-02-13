@@ -6,6 +6,7 @@
 * [[Database Settings]]
 * [[Using Models]]
 * [[Query Interface]]
+* [[Callbacks]]
 * [[Associations]]
 * [[Validations]]
-* [[Callbacks]]
+* [[Logging And Debugging]]
