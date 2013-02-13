@@ -1,36 +1,40 @@
-## Single object finder methods
+## Single object finder
 
 ### `find`
-- findBy
-- head
-- headOption
-- last
+### `findBy`
+### `head`
+### `headOption`
+### `last`
 
 ### Find or build a new object
 
-- findByOrCreate
+#### `findByOrCreate`
 
-## Multiple objects finder methods
+## Multiple objects finder
 
-- findAllBy
-- where
+### `findAllBy`
+### `where`
 
 ## Ordering
 
+### `orderBy`
+
 ## Selecting specific fields
+
+### `select`
 
 ## Limit and Offset
 
-- limit
-- page
+### `limit`
+### `page`
 
 ## Existence of objects
 
-- exists
+### `exists`
 
 ## Calculations
 
-### Count
+### `count`
 
 ## Group and Having
 
@@ -38,12 +42,12 @@ No implement yet.
 
 ## Joining tables
 
-- joins
+### `joins`
 
 ## Eager loading associations
 
-- includes
+### `includes`
 
 ## Cache
 
-- reload
+### `reload`
