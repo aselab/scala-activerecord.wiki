@@ -103,7 +103,7 @@ Clients.where(_.name like "john%").toList
 
 #### Dynamic where clause construction
 
-Using `inhibitWhen` from [Squery](http://squeryl.org/dynamic-queries.html).
+Using `inhibitWhen` from [Squeryl](http://squeryl.org/dynamic-queries.html).
 
 ```scala
 // returns all clients if name == None
