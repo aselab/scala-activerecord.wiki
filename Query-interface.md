@@ -189,9 +189,24 @@ Client.page(2, 5)
 
 ### `exists`
 
+`exists(condition)` returns true/false.
+
+```scala
+Client.exists(_.name === "john")
+Client.exists(_.name like "jo%")
+Client.exists(c => c.name like "jo%" and c.age.~ > 25)
+Client.where(_.age.~ > 20).exists(_.name like "john")
+```
+
 ## Calculations
 
 ### `count`
+
+`count` returns records counts.
+
+```scala
+Client.where(_.name regex ".*oh.*").count
+```
 
 ## Group and Having
 
