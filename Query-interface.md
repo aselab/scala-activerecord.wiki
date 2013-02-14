@@ -315,7 +315,7 @@ Where
 
 ### `reload`
 
-Using `reload` reloads the attributes of this object from the database:
+Using `reload` reloads the association attributes of this object from the database:
 
 ```scala
 Client.orders.reload
