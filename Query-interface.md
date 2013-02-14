@@ -255,7 +255,7 @@ Where
 ```scala
 Client.joins[Order, Category](
   // join on
-  (client, order, category) => client.id === order.clientId and order.categoryId === category.id
+  (client, order, category) => (client.id === order.clientId, order.categoryId === category.id)
 ).where(
   (client, order, category) => client.age.~ < 20 and order.price.~ > 10000 and category.name === "computer"
 ).select(
