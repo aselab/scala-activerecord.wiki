@@ -314,3 +314,9 @@ Where
 ## Cache
 
 ### `reload`
+
+Using `reload` reloads the attributes of this object from the database:
+
+```scala
+Client.orders.reload
+```
