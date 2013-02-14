@@ -12,6 +12,7 @@ object Client extends ActiveRecordCompanion[Client]
 
 case class Order(price: Int) extends ActiveRecord {
   val clientId: Option[Long] = None
+  val categoryId: Option[Long] = None
   lazy val client = belongsTo[Client]
 }
 
@@ -22,6 +23,10 @@ case class Role(name: String) extends ActiveRecord {
 }
 
 object Role extends ActiveRecordCompanion[Role]
+
+case class Category(name: String) extends ActiveRecord
+
+object Category extends ActiveRecordCompanion[Category]
 
 object Tables extends ActiveRecordTables {
   val clients = table[Client]
@@ -217,14 +222,42 @@ No implement yet.
 
 ### `joins`
 
+joins[OtherModel]((SelfModel, OtherModel) => condition))` returns joined query.
+
 ```scala
 Client.joins[Order](
   // join on
-  (client, order) => client.id === order.clientId)
+  (client, order) => client.id === order.clientId
 ).where(
   (client, order) => client.age.~ < 20 and order.price.~ > 10000 
 ).select(
-  (client, order) => (client, order)
+  (client, order) => (client.name, client.age, order.price)
+).toList
+```
+
+This produces:
+
+```sql
+Select
+  clients.name,
+  clients.age,
+  orders.price
+From
+  clients inner join orders on (clients.id = orders.client_id)
+Where
+  ((clients.age < 20) and (groups4.price > 10000))
+```
+
+#### Joining Multiple Associations
+
+```scala
+Client.joins[Order, Category](
+  // join on
+  (client, order, category) => client.id === order.clientId and order.categoryId === category.id
+).where(
+  (client, order, category) => client.age.~ < 20 and order.price.~ > 10000 and category.name === "computer"
+).select(
+  (client, order, category) => (client, order, category)
 ).toList
 ```
 
