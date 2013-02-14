@@ -282,6 +282,35 @@ Where
 
 ### `includes`
 
+You can load association while loading object using `includes(association)`. (solution for the n+1 query problem)
+For example:
+
+```scala
+Order.includes(_.client).limit(19).foreach { order =>
+  println(order.client.name)
+}
+```
+
+This produces:
+
+```sql
+Select
+  orders.price,
+  orders.id
+From
+  orders
+limit 10 offset 0;
+
+Select
+  clients.name,
+  clients.age,
+  clients.id
+From
+  clients inner join orders on (clients.id = orders.client_id)
+Where
+  (orders.id in (1,2,3,4,5,6,7,8,9,10))
+```
+
 ## Cache
 
 ### `reload`
