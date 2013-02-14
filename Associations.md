@@ -11,9 +11,9 @@
 - `:=`
 - `toOption`
 
-## Eager loading associations
+### Eager loading associations
 
-### `includes`
+#### `includes`
 
 You can load association while loading object using `includes(association)`. (solution for the n+1 query problem)
 For example:
