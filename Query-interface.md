@@ -11,6 +11,7 @@ case class Client(name: String, age: Int) extends ActiveRecord {
 object Client extends ActiveRecordCompanion[Client]
 
 case class Order(price: Int) extends ActiveRecord {
+  val clientId: Option[Long] = None
   lazy val client = belongsTo[Client]
 }
 
@@ -215,6 +216,15 @@ No implement yet.
 ## Joining tables
 
 ### `joins`
+
+```scala
+Client.joins[Order](
+  // join on
+  (client, order) => client.id === order.clientId)
+).where(
+  (client, order) => client.age.~ < 20 and order.price.~ > 10000 
+).toList
+```
 
 ## Eager loading associations
 
