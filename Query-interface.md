@@ -222,7 +222,7 @@ No implement yet.
 
 ### `joins`
 
-`joins[OtherModel]((SelfModel, OtherModel) => joinOnCondition))` returns joined query.
+`joins[OtherModel]((SelfModel, OtherModel) => joinOnCondition))` returns joined query:
 
 ```scala
 Client.joins[Order](
@@ -250,7 +250,7 @@ Where
 
 #### Joining Multiple Associations
 
-`joins[OtherModel1, OtherModel2]((SelfModel, OtherModel1, OtherModel2) => (joinOnCondition1, joinOnCondition2))` returns multiple joined query.
+`joins[OtherModel1, OtherModel2]((SelfModel, OtherModel1, OtherModel2) => (joinOnCondition1, joinOnCondition2))` returns multiple joined query:
 
 ```scala
 Client.joins[Order, Category](
