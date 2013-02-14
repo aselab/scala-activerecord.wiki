@@ -311,11 +311,14 @@ Where
   (orders.id in (1,2,3,4,5,6,7,8,9,10))
 ```
 
-#### Cache
+### Cache control
 
-When you want to clear the eager loading cache, using `association#reload`:
+`relation#reload` reloads the attributes of this object from the database:
 
 ```scala
-Client.head.orders.reload
-Orders.head.client.reload
+val orders = Orders.where(_.price > 2000)
+println(orders.toList) // execute SQL query  (1)
+Orders(3000).save
+println(orders.toList) // non-execute SQL query. equal the list of (1)
+println(orders.reload) // execute SQL query
 ```
