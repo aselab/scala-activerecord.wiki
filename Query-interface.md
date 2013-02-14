@@ -311,11 +311,9 @@ Where
   (orders.id in (1,2,3,4,5,6,7,8,9,10))
 ```
 
-## Cache
+#### Cache
 
-### `reload`
-
-Using `reload` reloads the association attributes of this object from the database:
+When you want to clear the eager loading cache, using `association#reload`:
 
 ```scala
 Client.head.orders.reload
