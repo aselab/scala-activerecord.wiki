@@ -272,10 +272,10 @@ Select
   orders.price,
   categories.name
 From users
- inner join orders on (users.group_id = orders.id)
- inner join categories on (orders.category_id = categories.id)
+  inner join orders on (users.group_id = orders.id)
+  inner join categories on (orders.category_id = categories.id)
 Where
- ((clients.age < 20) and (orders.price > 10000) and (categories.name == "computer"))
+  ((clients.age < 20) and (orders.price > 10000) and (categories.name == "computer"))
 ```
 
 ## Eager loading associations
