@@ -1,12 +1,13 @@
 There are few ways of seeing the generated SQL
 
-#### 1) Using `com.github.aselab.activerecord.inner.Relation#toSql`. For example:
+#### 1) Using `com.github.aselab.activerecord.inner.Relation#toSql`
 
+For example:
 ```scala
 println(User.where(_.name like "john%").orderBy(_.age desc).toSql))
 ```
 
-#### 2) Set level logging to `DEBUG`. For example:
+#### 2) Set level logging to `DEBUG`
 
 Using [Logback](http://logback.qos.ch/), customize the xml configuration: (e.g.: src/main/resources/logback.xml)
 ```xml
