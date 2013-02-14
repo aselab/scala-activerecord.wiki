@@ -38,6 +38,23 @@ case class Group(
 object Group extends ActiveRecordCompanion[Group]
 ```
 
+#### `@Transient`
+
+if set attribute value for transient field, you can use the `com.github.aselab.activerecord.dsl.Transient` annotation.
+
+```scala
+import com.github.aselab.activerecord._
+import dsl._
+
+case class User(
+  var name: String,
+) extends ActiveRecord {
+  @Transient var fieldName = "Not saving the field"
+}
+
+object Group extends ActiveRecordCompanion[User]
+```
+
 ### Nullable columns are mapped with Option[] fields
 
 > **Note :** More information is available in the [Squeryl] manual.
