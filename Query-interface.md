@@ -286,7 +286,7 @@ You can load association while loading object using `includes(association)`. (so
 For example:
 
 ```scala
-Order.includes(_.client).limit(19).foreach { order =>
+Order.includes(_.client).limit(10).foreach { order =>
   println(order.client.name)
 }
 ```
