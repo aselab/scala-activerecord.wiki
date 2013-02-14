@@ -223,6 +223,8 @@ Client.joins[Order](
   (client, order) => client.id === order.clientId)
 ).where(
   (client, order) => client.age.~ < 20 and order.price.~ > 10000 
+).select(
+  (client, order) => (client, order)
 ).toList
 ```
 
