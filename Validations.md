@@ -112,7 +112,26 @@ case class Group(@Required(on="save") name: String) extends ActiveRecord
 
 ## I18n translation support
 
-TODO
+- Default locale is `Locale.getDefault`
+- The i18n file name is `activerecord_(locale).properties` in classpath.
+
+ e.g.) `src/main/resources/activerecord_en.properties`
+- Error message consists of two parts: `ModelAttributeName` and `ValidationErrorMessage`.
+
+### Translation `ModelAttributeName`
+
+```properties
+activerecord.models.User.name = User Name
+activerecord.models.User.age = Age
+```
+
+### Override translation `ValidationErrorMessage`
+
+> **Note :** Default translation file is [activerecord.properties](https://github.com/aselab/scala-activerecord/blob/master/src/main/resources/activerecord.properties).
+
+```properties
+activerecord.errors.accepted = custom error message
+```
 
 ## How to create the custom validation
 
