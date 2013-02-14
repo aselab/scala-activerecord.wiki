@@ -317,8 +317,8 @@ Where
 
 ```scala
 val orders = Orders.where(_.price > 2000)
-println(orders.toList) // execute SQL query  (1)
+println(orders.toList) // execute SQL query, and cached query.     (1)
 Orders(3000).save
 println(orders.toList) // non-execute SQL query. equal the list of (1)
-println(orders.reload) // execute SQL query
+println(orders.reload) // execute SQL query, and cached query.
 ```
