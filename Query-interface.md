@@ -222,7 +222,7 @@ No implement yet.
 
 ### `joins`
 
-joins[OtherModel]((SelfModel, OtherModel) => condition))` returns joined query.
+`joins[OtherModel]((SelfModel, OtherModel) => joinOnCondition))` returns joined query.
 
 ```scala
 Client.joins[Order](
@@ -250,6 +250,8 @@ Where
 
 #### Joining Multiple Associations
 
+`joins[OtherModel1, OtherModel2]((SelfModel, OtherModel1, OtherModel2) => (joinOnCondition1, joinOnCondition2))` returns multiple joined query.
+
 ```scala
 Client.joins[Order, Category](
   // join on
@@ -257,8 +259,23 @@ Client.joins[Order, Category](
 ).where(
   (client, order, category) => client.age.~ < 20 and order.price.~ > 10000 and category.name === "computer"
 ).select(
-  (client, order, category) => (client, order, category)
+  (client, order, category) => (client.name, client.age, order.price, category.name)
 ).toList
+```
+
+This produces:
+
+```sql
+Select
+  clients.name,
+  clients.age,
+  orders.price,
+  categories.name
+From users
+ inner join orders on (users.group_id = orders.id)
+ inner join categories on (orders.category_id = categories.id)
+Where
+ ((clients.age < 20) and (orders.price > 10000) and (categories.name == "computer"))
 ```
 
 ## Eager loading associations
