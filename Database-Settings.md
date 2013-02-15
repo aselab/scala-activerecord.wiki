@@ -62,20 +62,11 @@ Example Model:
 
 ```scala
 case class SomeModel(someAttribute: String) extends ActiveRecord {
-  val someBelongsToId: Option[Long] = None
+  val someBelongsToModelId: Option[Long] = None
   lazy val belongsTo[SomeBelongsToModel]
   lazy val hasAndBelongsTo[SomeManyToManyModel]
 }
 ```
-
-Default settings
-
- Name type   |       Method name in `ActiveRecordTables`         |  Default value in database table
--------------|---------------------------|----------------------
- Table name  |  `tableNameFromClass`     |  some_models
- A combination of the two table names (HABTM) |  `tableNameFromClasses`  |  some_models_some_association_models
- Field name | `columnNameFromPropertyName` | some_attribute
- Foreign key field name |  `foreignKeyFromClass`   |  some_belongs_to_id
 
 ### Override settings
 
@@ -86,22 +77,22 @@ For example:
 
 ```scala
 object Tables extends ActiveRecordTables {
-  val someModel1 = table[SomeModel1]
-  val someModel2 = table[SomeModel2]
-  val someModel3 = table[SomeModel3]
-
+  // Convention of table name
   // ModelClass => "MODEL_CLASS"
   override def tableNameFromClass(c: Class[_]): String =
     c.getSimpleName.underscore.toUpperCase
 
+  // Convention of intermediate table name
   // ModelClass1, ModelClass2 => "MODEL_CLASS1___MODEL_CLASS2"
   override def tableNameFromClasses(c1: Class[_], c2: Class[_]): String =
     Seq(c1, c2).map(tableNameFromClass).sorted.mkString("___")
 
+  // Convention of column name
   // ModelField => "MODEL_FIELD"
   override def columnNameFromPropertyName(propertyName: String): String  =
      propertyName.underscore.toUpperCase
 
+  // Convention of foreign key field name
   // ModelClass => "ModelClass_id"
   override def foreignKeyFromClass(c: Class[_]): String =
     c.getSimpleName.takeWhile(_ != '$').camelize + "_id"
