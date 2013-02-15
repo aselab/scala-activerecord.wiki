@@ -120,7 +120,7 @@ case class Group(@Required(on="save") name: String) extends ActiveRecord
 
 ### Translation `ModelAttributeName`
 
-activerecord.models.[Model.class.getSimpleName].[AttributeName]
+The format is `activerecord.models.[Model.class.getSimpleName].[AttributeName]`
 
 ```properties
 activerecord.models.User.name = User Name
