@@ -56,26 +56,14 @@ minConnectionsPerPartition | Integer | BoneCP minConnectionsPerPartition| (none)
 
 ## Settings for table configurations
 
-### Default settings
-
-Example Model:
-
-```scala
-case class SomeModel(someAttribute: String) extends ActiveRecord {
-  val someBelongsToModelId: Option[Long] = None
-  lazy val belongsTo[SomeBelongsToModel]
-  lazy val hasAndBelongsTo[SomeManyToManyModel]
-}
-```
-
 ### Default naming convention
 
  Type  | Description      | Default
 ---------|----------------------|------------
- table name | underscore and plural form | ModelClass => "model_classes"
-intermediate table name | sorted table names are joined with underscore | User, Group => groups_users
-column name | underscore | fieldName => field_name
-foreign key field name | camelize + "Id" | ModelClass => modelClassId
+ table name | model class name is underscored and pluralized | ModelClass => "model_classes"
+intermediate table name | table names are sorted and joined with underscore | User, Group => groups_users
+column name | field name is underscored | fieldName => field_name
+foreign key field name | camelized model class name + "Id" | ModelClass => modelClassId
 
 ### Override settings
 
