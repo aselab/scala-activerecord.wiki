@@ -40,3 +40,14 @@ The model methods are called in the following order when deleting an existing re
 1. beforeDelete
 1. doDelete
 1. afterDelete
+
+## Examples:
+
+```scala
+case class User(@Format("^[a-z]+$") @Length(min=4) var login: String) extends ActiveRecord {
+  override def beforeValidation() {
+    login = login.trim.toLowercase
+  }
+}
+
+```
