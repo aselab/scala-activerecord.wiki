@@ -133,6 +133,7 @@ activerecord.models.User.phoneNumber = Phone number
 > **Note :** Default translation file is [activerecord.properties](https://github.com/aselab/scala-activerecord/blob/master/src/main/resources/activerecord.properties).
 
 ```properties
+activerecord.errors.invalid = custom error message
 activerecord.errors.accepted = custom error message
 ```
 
