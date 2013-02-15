@@ -120,9 +120,12 @@ case class Group(@Required(on="save") name: String) extends ActiveRecord
 
 ### Translation `ModelAttributeName`
 
+activerecord.models.[Model.class.getSimpleName].[AttributeName]
+
 ```properties
 activerecord.models.User.name = User Name
 activerecord.models.User.age = Age
+activerecord.models.User.phoneNumber = Phone number
 ```
 
 ### Override translation `ValidationErrorMessage`
