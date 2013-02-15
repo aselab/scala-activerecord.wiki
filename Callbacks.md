@@ -45,8 +45,17 @@ The model methods are called in the following order when deleting an existing re
 
 ```scala
 case class User(@Format("^[a-z]+$") @Length(min=4) var login: String) extends ActiveRecord {
+  @Transient
+  @Length(min=8, max=20)
+  var password: String = _
+  var hashedPassword: String = _
+
   override def beforeValidation() {
     login = login.trim.toLowercase
+  }
+
+  override def beforeSave() {
+    hashedPassword = SomeLibrary.encrypt(password)
   }
 }
 
