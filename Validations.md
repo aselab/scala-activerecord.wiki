@@ -30,7 +30,7 @@ val user = User("").create
 println(user.isValid) // => false
 println(user.hasErrors) // => true
 println(user.errors.messges) // => Seq("Name is required")
-println(user.errors("name").isEmpty) // => false
+println(user.hasError("name")) // => true
 ```
 
 ### `saveEither`
