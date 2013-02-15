@@ -259,10 +259,3 @@ case class Group(name: String) extends ActiveRecord {
   lazy val users = hasMany[User](forignKey = "personId")
 }
 ```
-
-### TODO 
-
-Override 
-- tableNameFromClass
-- tableNameFromClasses
-- foreignKeyFromClass
