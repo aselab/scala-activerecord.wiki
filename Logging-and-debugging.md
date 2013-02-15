@@ -4,7 +4,7 @@ There are few ways of seeing the generated SQL
 
 For example:
 ```scala
-println(User.where(_.name like "john%").orderBy(_.age desc).toSql))
+println(User.where(_.name like "john%").orderBy(_.age desc).toSql)
 ```
 
 #### 2) Set level logging to `DEBUG`
