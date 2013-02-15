@@ -53,3 +53,8 @@ password | String | Password for connection | (none)
 partitionCount | Integer | BoneCP partitionCount | (none)
 maxConnectionsPerPartition | Integer | BoneCP maxConnectionsPerPartition | (none) 
 minConnectionsPerPartition | Integer | BoneCP minConnectionsPerPartition| (none)
+
+### Settings for table configurations
+- tableNameFromClass
+- tableNameFromClasses
+- foreignKeyFromClass
