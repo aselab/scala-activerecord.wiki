@@ -68,6 +68,15 @@ case class SomeModel(someAttribute: String) extends ActiveRecord {
 }
 ```
 
+### Default naming convention
+
+ Type  | Description      | Default
+---------|----------------------|------------
+ table name | underscore and plural form | ModelClass => "model_classes"
+intermediate table name | sorted table names are joined with underscore | User, Group => groups_users
+column name | underscore | fieldName => field_name
+foreign key field name | camelize + "Id" | ModelClass => modelClassId
+
 ### Override settings
 
 Tables for Scala ActiveRecord objects are named in plural form by default.
