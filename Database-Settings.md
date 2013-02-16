@@ -74,23 +74,19 @@ For example:
 
 ```scala
 object Tables extends ActiveRecordTables {
-  // Convention of table name
-  // ModelClass => "MODEL_CLASS"
+  // change the convention of table name into ModelClass => "MODEL_CLASS"
   override def tableNameFromClass(c: Class[_]): String =
     c.getSimpleName.underscore.toUpperCase
 
-  // Convention of intermediate table name
-  // ModelClass1, ModelClass2 => "MODEL_CLASS1___MODEL_CLASS2"
+  // change the convention of intermediate table name into (ModelClass1, ModelClass2) => "MODEL_CLASS1___MODEL_CLASS2"
   override def tableNameFromClasses(c1: Class[_], c2: Class[_]): String =
     Seq(c1, c2).map(tableNameFromClass).sorted.mkString("___")
 
-  // Convention of column name
-  // ModelField => "MODEL_FIELD"
+  // change the convention of column name into ModelField => "MODEL_FIELD"
   override def columnNameFromPropertyName(propertyName: String): String  =
      propertyName.underscore.toUpperCase
 
-  // Convention of foreign key field name
-  // ModelClass => "ModelClass_id"
+  // change the convention of foreign key field name into ModelClass => "modelClass_id"
   override def foreignKeyFromClass(c: Class[_]): String =
     c.getSimpleName.camelize + "_id"
 }
