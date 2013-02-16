@@ -36,7 +36,7 @@ test {
 }
 ```
 
-If you set system property "run.mode" test, H2 JDBC driver is used.
+If you set system property "run.mode" is `test`, H2 JDBC driver is used.
 
 ### Configuration items
 
