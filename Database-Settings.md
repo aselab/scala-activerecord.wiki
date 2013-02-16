@@ -92,6 +92,6 @@ object Tables extends ActiveRecordTables {
   // Convention of foreign key field name
   // ModelClass => "ModelClass_id"
   override def foreignKeyFromClass(c: Class[_]): String =
-    c.getSimpleName.takeWhile(_ != '$').camelize + "_id"
+    c.getSimpleName.camelize + "_id"
 }
 ```
