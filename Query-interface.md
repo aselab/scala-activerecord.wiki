@@ -112,6 +112,14 @@ Boolean operators:
 
 not, isNull, isNotNull, between, ===, <, lt, >, gt, <=, lte, <=, gte, <>, exists, notExists, in, notIn
 
+Arithmetic operators:
+
+plus, +, minus, -, times, *, div, /
+
+String operators:
+
+|| (concatenation), lower, upper, like, regex
+
 > **Note :** To avoid the ambiguity in the numeric fields, you must call `.~` method before using comparison operators like `<` or `>`.
 
 #### Dynamic where clause construction
