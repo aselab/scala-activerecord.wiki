@@ -96,7 +96,7 @@ val (adults, children) = Client.partition(_.age >= 20)
 
 ### `where`
 
-Using `Model.where(conditions)` finds records by `org.squeryl.dsl.ast.LogicalBoolean`. For example:
+To retrieve records from the database, you can use the `where` method with the retrieval conditions. For example:
 
 ```scala
 Clients.where(_.name === "john").toList
@@ -107,6 +107,12 @@ Clients.where(_.name === "john").where(_.age.~ > 25).toList
 Clients.where(_.name like "john%").toList
 Clients.where(_.name regex ".*oh.*").toList
 ```
+
+Boolean operators:
+
+not, isNull, isNotNull, between, ===, <, lt, >, gt, <=, lte, <=, gte, <>, exists, notExists, in, notIn
+
+> **Note :** To avoid the ambiguity in the numeric fields, you must call `.~` method before using comparison operators like `<` or `>`.
 
 #### Dynamic where clause construction
 
