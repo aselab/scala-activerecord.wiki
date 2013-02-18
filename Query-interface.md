@@ -14,6 +14,7 @@ case class Order(price: Int) extends ActiveRecord {
   val clientId: Option[Long] = None
   val categoryId: Option[Long] = None
   lazy val client = belongsTo[Client]
+  lazy val category = belongsTo[Category]
 }
 
 object Order extends ActiveRecordCompanion[Order]
@@ -26,7 +27,9 @@ object Role extends ActiveRecordCompanion[Role]
 
 case class Category(name: String) extends ActiveRecord
 
-object Category extends ActiveRecordCompanion[Category]
+object Category extends ActiveRecordCompanion[Category] {
+  lazy val orders = hasMany[Order]
+}
 
 object Tables extends ActiveRecordTables {
   val clients = table[Client]
