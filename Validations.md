@@ -54,7 +54,7 @@ User("").saveEither match {
 // => "Name is required"
 ```
 
-## Built-in validations
+## Built-in validation annotations
 
 Annotation | Options |  Validation
 ---------|--------|--------
