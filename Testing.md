@@ -26,7 +26,7 @@ test {
 
 ```
 
-### Using test example
+### Test examples
 
 ```scala
 import com.github.aselab.activerecord._
