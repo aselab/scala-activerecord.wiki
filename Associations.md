@@ -256,6 +256,6 @@ case class User(name: String) extends ActiveRecord {
 }
 
 case class Group(name: String) extends ActiveRecord {
-  lazy val users = hasMany[User](forignKey = "personId")
+  lazy val users = hasMany[User](foreignKey = "personId")
 }
 ```
