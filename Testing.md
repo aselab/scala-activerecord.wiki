@@ -7,8 +7,7 @@ Add the following settings in build.sbt or project/Build.scala.
 ```scala
 libraryDependencies ++= Seq(
   "com.github.aselab" % "scala-activerecord" % "0.2-SNAPSHOT",
-  "com.github.aselab" % "scala-activerecord-specs" % "0.2-SNAPSHOT" % "test",
-  "org.specs2" %% "specs2" % "1.12.3" % "test"
+  "com.github.aselab" % "scala-activerecord-specs" % "0.2-SNAPSHOT" % "test"
 )
 
 resolvers ++= Seq(
