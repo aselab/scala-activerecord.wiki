@@ -1,4 +1,4 @@
-h3. application.conf example
+### application.conf example
 
 ```scala
 test {
