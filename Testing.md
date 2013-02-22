@@ -30,6 +30,8 @@ test {
 
 ### Test examples
 
+You can use the `com.github.aselab.activerecord.ActiveRecordSpecification` trait.
+
 ```scala
 import com.github.aselab.activerecord._
 
