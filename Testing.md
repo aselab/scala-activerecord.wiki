@@ -17,6 +17,8 @@ resolvers ++= Seq(
 
 ### application.conf example
 
+`run.mode` is `test` in Test.
+
 ```scala
 test {
   schema = "models.Tables"
