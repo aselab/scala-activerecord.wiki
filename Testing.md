@@ -34,8 +34,25 @@ test {
 import com.github.aselab.activerecord._
 
 object SomeModelSpecs extends ActiveRecordSpecification {
-  // override database configuration
+  // You can override database configuration in this specs
   override val config = Map("schema" -> "com.example.models.Tables")
+
+  // You can override beforeAll hook
+  override def beforeAll = {
+    // initialize schema
+    super.beforeAll
+    // test data creation
+    SomeModel("test1").create
+  }
+
+  // afterAll hook
+  override def afterAll = {
+    super.afterAll // reset database and cleanup sessions
+  }
+
+  // You can also override before and after hooks
+  // override def before
+  // override def after
 
   "sample" should {
     // Some specifications code
@@ -51,16 +68,24 @@ With mixin `com.github.aselab.activerecord.AutoRollback` trait, automatically ro
 import com.github.aselab.activerecord._
 
 object SomeModelSpecs extends ActiveRecordSpecification with AutoRollback {
+  // beforeAll does not rollback
+  override def beforeAll = {
+    super.beforeAll
+    SomeModel("prepared1").create
+    SomeModel("prepared2").create
+    SomeModel("prepared3").create
+  }
+
   "context" should {
     "specification example1" in {
        SomeModel("test1").create
        SomeModel("test2").create
        SomeModel("test3").create
-       SomeModel.count mustEqual 3
+       SomeModel.count mustEqual 6
     }
 
     "specification example2" in {
-       SomeModel.count mustEqual 0
+       SomeModel.count mustEqual 3
     }
   }
 }
