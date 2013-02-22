@@ -251,11 +251,11 @@ By convention, Scala ActiveRecord assumes that the column used to hold the forei
 
 ```scala
 case class User(name: String) extends ActiveRecord {
-  val personId : Option[Long] = None
-  lazy val group = belongsTo[Group]
+  lazy val comments = hasMany[Comment](foreignKey = "authorId")
 }
 
-case class Group(name: String) extends ActiveRecord {
-  lazy val users = hasMany[User](foreignKey = "personId")
+case class Comment(content: String) extends ActiveRecord {
+  val authorId: Long
+  lazy val author = belongsTo[User](foreignKey = "authorId")
 }
 ```
