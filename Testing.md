@@ -32,7 +32,12 @@ test {
 import com.github.aselab.activerecord._
 
 object SomeModelSpecs extends ActiveRecordSpecification {
-  // Some specifications code
+  // override database configuration
+  override val config = Map("schema" -> "com.example.models.Tables")
+
+  "sample" should {
+    // Some specifications code
+  }
 }
 ```
 
