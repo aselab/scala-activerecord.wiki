@@ -53,10 +53,6 @@ object SomeModelSpecs extends ActiveRecordSpecification {
     super.afterAll // reset database and cleanup sessions
   }
 
-  // You can also override before and after hooks
-  // override def before
-  // override def after
-
   "sample" should {
     // Some specifications code
   }
