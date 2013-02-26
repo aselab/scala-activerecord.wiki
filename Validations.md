@@ -71,7 +71,7 @@ Annotation | Options |  Validation
 
 ### Default error messages
 
-The default error messages are defined by [activerecord.properties](https://github.com/aselab/scala-activerecord/blob/master/src/main/resources/activerecord.properties)
+The default error messages are defined by [activerecord.properties](https://github.com/aselab/scala-activerecord/blob/master/activerecord/src/main/resources/activerecord.properties)
 
 ### Annotation common options
 
@@ -130,7 +130,7 @@ activerecord.models.User.phoneNumber = Phone number
 
 ### Override translation `ValidationErrorMessage`
 
-> **Note :** Default translation file is [activerecord.properties](https://github.com/aselab/scala-activerecord/blob/master/src/main/resources/activerecord.properties).
+> **Note :** Default translation file is [activerecord.properties](https://github.com/aselab/scala-activerecord/blob/master/activerecord/src/main/resources/activerecord.properties).
 
 ```properties
 activerecord.errors.invalid = custom error message
