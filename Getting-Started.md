@@ -29,7 +29,7 @@ Add the following settings in pom.xml.
 <dependencies>
   <dependency>
     <groupId>com.github.aselab</groupId>
-    <artifactId>scala-activerecord</artifactId>
+    <artifactId>scala-activerecord_2.10</artifactId>
     <version>0.2-SNAPSHOT</version>
   </dependency>
   <dependency>
