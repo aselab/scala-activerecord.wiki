@@ -2,7 +2,7 @@
 
 ## Library dependencies
  
-The latest version of scala-activerecord is `0.2-SNAPSHOT`.
+The latest version of scala-activerecord is `0.2`.
 
 ### Simple Build Tool (SBT)
 
@@ -11,14 +11,12 @@ Add the following settings in `build.sbt` or `project/Build.scala`.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.2-SNAPSHOT",
+  "com.github.aselab" %% "scala-activerecord" % "0.2",
   "org.slf4j" % "slf4j-nop" % "1.7.2", // other options are: slf4j-simple, logback-classic, etc...
   "com.h2database" % "h2" % "1.3.170" // See Supported databases, below.
 )
 
-resolvers ++= Seq(
-  "Sonatype OSS Snapshots" at "https://oss.sonatype.org/content/repositories/snapshots"
-)
+resolvers += Resolver.sonatypeRepo("releases")
 ```
 
 ### Maven
@@ -30,7 +28,7 @@ Add the following settings in pom.xml.
   <dependency>
     <groupId>com.github.aselab</groupId>
     <artifactId>scala-activerecord_2.10</artifactId>
-    <version>0.2-SNAPSHOT</version>
+    <version>0.2</version>
   </dependency>
   <dependency>
     <groupId>org.slf4j</groupId>
@@ -48,7 +46,7 @@ Add the following settings in pom.xml.
   <repository>
     <id>wicketstuff-core-snapshots</id>
     <name>Sonatype Nexus Snapshots</name>
-    <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+    <url>https://oss.sonatype.org/content/repositories/releases</url>
   </repository>
 </repositories>
 ```
