@@ -39,14 +39,8 @@ SomeTables.initialize(Map("schema" -> "models.SomeTables"))
 """
 ```
 
-
-### Try anyway
-
-```sh
-$ git clone git://github.com/aselab/scala-activerecord.git
-$ cd scala-activerecord
-$ bin/sbt
-$ core/test:console
+```scala
+> console
 scala> User.forceInsertAll{ (1 to 10000).map{i => User("name" + i)} }
 scala> User.where(_.name === "name10").toList  
 ```
