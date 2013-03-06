@@ -24,3 +24,29 @@ Using [Logback](http://logback.qos.ch/), customize the xml configuration: (e.g.:
 ```
 
 You will see every statements, and a dump of result sets of the seesion.
+
+
+## Use sbt console
+
+Add the following settings in `build.sbt` or `project/Build.scala`.
+
+```scala
+initialCommands in console := """
+import com.github.aselab.activerecord._
+import com.github.aselab.activerecord.dsl._
+import models._
+SomeTables.initialize(Map("schema" -> "models.SomeTables"))
+"""
+```
+
+
+### Try anyway
+
+```sh
+$ git clone git://github.com/aselab/scala-activerecord.git
+$ cd scala-activerecord
+$ bin/sbt
+$ core/test:console
+scala> User.forceInsertAll{ (1 to 10000).map{i => User("name" + i)} }
+scala> User.where(_.name === "name10").toList  
+```
