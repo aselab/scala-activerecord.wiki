@@ -128,6 +128,33 @@ object Foo extends ActiveRecordCompanion[Foo]
 // foo.updatedOn // => updated Date
 ```
 
+## Optimistic Locking
+
+The `Optimistic` trait support optimistic locking. Each update to the record increments the `occVersionNumber` column and the locking facilities ensure that records instantiated twice will let the last one saved raise a `StaleObjectException` if the first was also updated. Example:
+
+```scala
+case class Book(var name: String, var price: Int) extends ActiveRecord with Optimistic
+
+object Book extends ActiveRecordCompanion[Book]
+
+val b1 = Book.head
+val b2 = Book.head
+b1.name = "update"
+b1.save
+b2.name = "other update"
+b2.save  // throws com.github.aselab.activerecord.StaleObjectException
+```
+
+Optimistic locking will also check for stale data when objects are destroyed. Example:
+
+```scala
+val b1 = Book.head
+val b2 = Book.head
+b1.name = "update"
+b1.save
+b2.delete  // throws com.github.aselab.activerecord.StaleObjectException
+```
+
 ## Defining schema
 
 A database schema is defined in the schema object that extends `com.github.aselab.aselab.ActiveRecordTables`.
