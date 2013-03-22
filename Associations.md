@@ -255,7 +255,7 @@ case class User(name: String) extends ActiveRecord {
 }
 
 case class Comment(content: String) extends ActiveRecord {
-  val authorId: Long
+  val authorId: Long = 0
   lazy val author = belongsTo[User](foreignKey = "authorId")
 }
 ```
