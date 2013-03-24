@@ -61,6 +61,8 @@ It is not supported yet.
 
 ### One-to-Many
 
+![One-to-Many-image](https://github.com/aselab/scala-activerecord/wiki/images/onetomany.png)
+
 ```scala
 package sample01
 
@@ -110,6 +112,8 @@ object OneToManySample extends App {
 
 #### HABTM association
 
+![HABTM-image](https://github.com/aselab/scala-activerecord/wiki/images/habtm.png)
+
 ```scala
 package sample02
 
@@ -152,6 +156,8 @@ object HasAndBelongsToManySample extends App {
 ```
 
 #### hasManyThrough association
+
+![HMT-image](https://github.com/aselab/scala-activerecord/wiki/images/hmt.png)
 
 ```scala
 package sample03
