@@ -28,7 +28,7 @@ Add the following settings in pom.xml.
   <dependency>
     <groupId>com.github.aselab</groupId>
     <artifactId>scala-activerecord_2.10</artifactId>
-    <version>0.2.1</version>
+    <version>0.2.2</version>
   </dependency>
   <dependency>
     <groupId>org.slf4j</groupId>
