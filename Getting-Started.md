@@ -11,7 +11,7 @@ Add the following settings in `build.sbt` or `project/Build.scala`.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.2.1",
+  "com.github.aselab" %% "scala-activerecord" % "0.2.2",
   "org.slf4j" % "slf4j-nop" % "1.7.2", // other options are: slf4j-simple, logback-classic, etc...
   "com.h2database" % "h2" % "1.3.170" // See Supported databases, below.
 )
