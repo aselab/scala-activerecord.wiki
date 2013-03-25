@@ -125,6 +125,13 @@ String operators:
 
 > **Note :** To avoid the ambiguity in the numeric fields, you must call `.~` method before using comparison operators like `<` or `>`.
 
+### `not`
+
+```scala
+Client.not(_.name == "foobar").toList
+Client.where(_.age.~ > 24).not(_.name == "foobar").toList
+```
+
 #### Dynamic where clause construction
 
 Using `inhibitWhen` from [Squeryl](http://squeryl.org/dynamic-queries.html).
@@ -229,6 +236,39 @@ Client.where(_.age.~ > 20).exists(_.name like "john")
 
 ```scala
 Client.where(_.name regex ".*oh.*").count
+```
+
+### `max`
+
+```scala
+Client.max(_.age)
+Client.maximum(_.age)
+```
+
+### `min`
+
+```scala
+Client.min(_.age)
+Client.minimum(_.age)
+```
+
+### `avg`
+
+```scala
+Client.avg(_.age)
+Client.average(_.age)
+```
+
+### `sum`
+
+```scala
+Client.sum(_.age)
+```
+
+### `compute`
+
+```scala
+Client.compute(client => max(client.age))
 ```
 
 ## Group and Having
