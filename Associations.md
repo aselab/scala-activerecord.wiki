@@ -1,5 +1,3 @@
-# Associations
-
 ## Associations overview
 
 ### Associations methods
