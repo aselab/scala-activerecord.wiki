@@ -1,5 +1,3 @@
-# Home
-
 ## Documentation
 
 * [[Getting Started]]
