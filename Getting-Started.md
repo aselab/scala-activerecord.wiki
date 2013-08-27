@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Library dependencies
  
 The latest version of scala-activerecord is `0.2.2`.
