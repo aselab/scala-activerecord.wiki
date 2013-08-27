@@ -1,5 +1,3 @@
-# Callbacks
-
 Scala ActiveRecord provides callback hooks for executing actions before or after the model is saved, deleted, or validated.
 You can override callback methods and implement logic, if necessary. Nothing is done by default.
 
