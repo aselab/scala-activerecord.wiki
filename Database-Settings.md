@@ -1,8 +1,6 @@
 [BoneCP]: http://jolbox.com/
 [HOCON]: https://github.com/typesafehub/config
 
-# Database Settings
-
 ## Running modes
 
 A running mode is defined by setting system property `run.mode`, and you can separate database configuration.
