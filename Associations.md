@@ -55,14 +55,55 @@ Orders.head.client.reload
 
 ### One-to-One
 
-It is not supported yet.
+```scala
+package sample01
+
+import com.github.aselab.activerecord._
+import dsl._
+
+object Tables extends ActiveRecordTables {
+  val suppliers = table[Supplier]
+  val accounts = table[Account]
+}
+
+case class Supplier(name: String) extends ActiveRecord {
+  // OneToOne relation
+  lazy val account = hasOne[Account]
+}
+
+case class Account(number: String) extends ActiveRecord {
+  val supplierId: Option[Long] = None
+  lazy val supplier = belongsTo[Supplier]
+}
+
+object Supplier extends ActiveRecordCompanion[Supplier]
+object Account extends ActiveRecordCompanion[Account]
+
+object OneToOneSample extends App {
+  Tables.initialize(Map("schema" -> "sample09.Tables"))
+
+  val supplier = Supplier("supplier").create
+  val account1 = Account("account1").create
+  val account2 = Account("account2").create
+  supplier.account := account1
+  println(supplier.account.number)    // => account1
+  println(account1.supplier.toOption) // => Some(Supplier("supplier1"))
+
+  supplier.account := account2
+  println(supplier.account.number)    // => account2
+  println(account2.supplier.toOption) // => Some(Supplier("supplier2"))
+  println(account1.supplier.toOption) // => None
+
+  Tables.cleanup
+}
+```
 
 ### One-to-Many
 
 ![One-to-Many-image](https://github.com/aselab/scala-activerecord/wiki/images/onetomany.png)
 
 ```scala
-package sample01
+package sample02
 
 import com.github.aselab.activerecord._
 import dsl._
@@ -113,7 +154,7 @@ object OneToManySample extends App {
 ![HABTM-image](https://github.com/aselab/scala-activerecord/wiki/images/habtm.png)
 
 ```scala
-package sample02
+package sample03
 
 import com.github.aselab.activerecord._
 import dsl._
@@ -158,7 +199,7 @@ object HasAndBelongsToManySample extends App {
 ![HMT-image](https://github.com/aselab/scala-activerecord/wiki/images/hmt.png)
 
 ```scala
-package sample03
+package sample04
 
 import com.github.aselab.activerecord._
 import dsl._
