@@ -80,7 +80,7 @@ object Supplier extends ActiveRecordCompanion[Supplier]
 object Account extends ActiveRecordCompanion[Account]
 
 object OneToOneSample extends App {
-  Tables.initialize(Map("schema" -> "sample09.Tables"))
+  Tables.initialize(Map("schema" -> "sample01.Tables"))
 
   val supplier = Supplier("supplier").create
   val account1 = Account("account1").create
@@ -130,7 +130,7 @@ object User extends ActiveRecordCompanion[User]
 object Group extends ActiveRecordCompanion[Group]
 
 object OneToManySample extends App {
-  Tables.initialize(Map("schema" -> "sample01.Tables"))
+  Tables.initialize(Map("schema" -> "sample02.Tables"))
 
   val user1 = User("user1").create
   val user2 = User("user2").create
@@ -178,7 +178,7 @@ object User extends ActiveRecordCompanion[User]
 object Group extends ActiveRecordCompanion[Group]
 
 object HasAndBelongsToManySample extends App {
-  Tables.initialize(Map("schema" -> "sample02.Tables"))
+  Tables.initialize(Map("schema" -> "sample03.Tables"))
 
   val user1 = User("user1").create
   val user2 = User("user2").create
@@ -242,7 +242,7 @@ object Role extends ActiveRecordCompanion[Role]
 object Membership extends ActiveRecordCompanion[Membership]
 
 object HasManyThroughSample extends App {
-  Tables.initialize(Map("schema" -> "sample03.Tables"))
+  Tables.initialize(Map("schema" -> "sample04.Tables"))
 
   val user1 = User("user1").create
   val user2 = User("user2").create
