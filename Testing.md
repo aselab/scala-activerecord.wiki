@@ -6,9 +6,9 @@ Add the following settings in build.sbt or project/Build.scala.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.2.2",
-  "com.github.aselab" %% "scala-activerecord-specs" % "0.2.2" % "test",
-  "org.specs2" %% "specs2" % "1.12.3" % "test"
+  "com.github.aselab" %% "scala-activerecord" % "0.2.3",
+  "com.github.aselab" %% "scala-activerecord-specs" % "0.2.3" % "test",
+  "org.specs2" %% "specs2" % "2.0" % "test"
 )
 
 resolvers += Resolver.sonatypeRepo("releases")
