@@ -9,11 +9,11 @@ The following methods trigger validations, and will save the object to the datab
 - `validate`
 - `saveEither`
 
-### Skipping validation methods
+### Skipping validation
 
 The following methods skip validations, and will save the object to the database regardless of its validity. They should be used with caution.
 
-- `saveWithoutValidation`
+- `save(validate = false)`
 
 ### `errors` collection
 
