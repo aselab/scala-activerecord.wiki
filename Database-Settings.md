@@ -25,12 +25,16 @@ dev {
   partitionCount = 5
   maxConnectionsPerPartition = 1
   minConnectionsPerPartition = 5
+  autoCreate = false
+  autoDrop = false
 }
 
 test {
   schema = "models.Tables"
   driver = "org.h2.Driver"
   jdbcurl = "jdbc:h2:mem:test"
+  autoCreate = true
+  autoDrop = true
 }
 ```
 
@@ -51,6 +55,8 @@ password | String | Password for connection | (none)
 partitionCount | Integer | BoneCP partitionCount | (none)
 maxConnectionsPerPartition | Integer | BoneCP maxConnectionsPerPartition | (none) 
 minConnectionsPerPartition | Integer | BoneCP minConnectionsPerPartition| (none)
+autoCreate | Boolean | Create tables automatically on Tables#initialize | true
+autoDrop | Boolean | Drop tables automatically on Tables#cleanup | false
 
 ## Settings for table configurations
 
