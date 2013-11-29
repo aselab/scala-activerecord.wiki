@@ -101,7 +101,7 @@ case class RolesUsers(roleId: Long, userId: Long)
   lazy val user = belongsTo[User]
 }
 
-object RolesUsers extends  ActiveRecordBaseCompanion[CompositeKey2[Long, Long], RolesUsers] 
+object RolesUsers extends ActiveRecordBaseCompanion[CompositeKey2[Long, Long], RolesUsers] 
 
 object Tables extends ActiveRecordTables {
   val users = table[User]
