@@ -1,5 +1,7 @@
 ### Sample1
 
+####Ruby ActiveRecord
+
 ```ruby
 class User < ActiveRecord::Base
   has_many :comments, :foreign_key => "author_id"
@@ -22,6 +24,8 @@ create_table "comments", :force => true do |t|
   t.integer "author_id"
 end
 ```
+
+#### Scala ActiveRecord
 
 ```scala
 case class User(name: String, age: Int) extends ActiveRecord {
