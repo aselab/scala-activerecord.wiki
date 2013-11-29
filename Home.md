@@ -9,3 +9,4 @@
 * [[Validations]]
 * [[Logging And Debugging]]
 * [[Testing]]
+* [[Migration for Ruby on Rails model]]
