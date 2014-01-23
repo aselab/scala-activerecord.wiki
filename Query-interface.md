@@ -243,6 +243,7 @@ Client.where(_.name regex ".*oh.*").count
 ```scala
 Client.max(_.age)
 Client.maximum(_.age)
+// => Some(20) or None
 ```
 
 ### `min`
@@ -250,6 +251,7 @@ Client.maximum(_.age)
 ```scala
 Client.min(_.age)
 Client.minimum(_.age)
+// => Some(20) or None
 ```
 
 ### `avg`
@@ -257,18 +259,21 @@ Client.minimum(_.age)
 ```scala
 Client.avg(_.age)
 Client.average(_.age)
+// => Some(20) or None
 ```
 
 ### `sum`
 
 ```scala
 Client.sum(_.age)
+// => Some(20) or None
 ```
 
 ### `compute`
 
 ```scala
 Client.compute(client => max(client.age))
+// => Some(20) or None
 ```
 
 ## Group and Having
