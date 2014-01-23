@@ -236,6 +236,7 @@ Client.where(_.age.~ > 20).exists(_.name like "john")
 
 ```scala
 Client.where(_.name regex ".*oh.*").count
+// => 20 or 0
 ```
 
 ### `max`
