@@ -167,6 +167,7 @@ Declare a val field with `table[T]` in the schema object.
 
 ```scala
 import com.github.aselab.activerecord._
+import com.github.aselab.activerecord.dsl._
 
 object Tables extends ActiveRecordTables {
   val people = table[Person]
@@ -185,7 +186,7 @@ For example to change the column attributes you can do:
 
 ```scala
 import com.github.aselab.activerecord._
-import dsl._
+import com.github.aselab.activerecord.dsl._
 
 object Tables extends ActiveRecordTables {
   val people = table[Person]
