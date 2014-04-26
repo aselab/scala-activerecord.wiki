@@ -272,9 +272,9 @@ object HasManyThroughSample extends App {
 The `hasMany` association supports these options (now available):
 
 - conditions
-- forignKey
+- foreignKey
 
-#### condtions
+#### conditions
 
 The `conditions` option lets you specify the conditions that the associated object must meet via `Map[String, Any]`.
 
