@@ -32,14 +32,14 @@ case class User(name: String, age: Int) extends ActiveRecord {
   lazy val comments = hasMany[Comment](foreignKey = "authorId")
 }
 
-object User extends ActiveRecordConpanion[User]
+object User extends ActiveRecordCompanion[User]
 
 case class Comment(body: String) extends ActiveRecord {
   val authorId: Long = 0
   lazy val author = belongsTo[User](foreignKey = "authorId")
 }
 
-object Comment extends ActiveRecordConpanion[Comment]
+object Comment extends ActiveRecordCompanion[Comment]
 
 object Tables extends ActiveRecordTables {
   val users = table[User]
@@ -86,14 +86,14 @@ case class User(name: String, age: Int) extends ActiveRecord {
   lazy val roles = hasManyThrough[Comment](rolesUsers)
 }
 
-object User extends ActiveRecordConpanion[User]
+object User extends ActiveRecordCompanion[User]
 
 case class Role(name: String) extends ActiveRecord {
   lazy val rolesUsers = hasMany[RolesUsers]
   lazy val users = hasManyThrough[User](rolesUsers)
 }
 
-object Role extends ActiveRecordConpanion[Role]
+object Role extends ActiveRecordCompanion[Role]
 
 case class RolesUsers(roleId: Long, userId: Long) 
   extends ActiveRecordBase[CompositeKey2[Long, Long]] with KeyedEntity[CompositeKey2[Long, Long]] {
