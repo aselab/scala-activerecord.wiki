@@ -12,6 +12,8 @@ The companion object, extends `com.github.aselab.activerecord.ActiveRecordCompan
 > **Note :** `T` is a type of corresponding ActiveRecord class
 
 ```scala
+package models
+
 import com.github.aselab.activerecord._
 
 case class Person(var name: String, var age: Int) extends ActiveRecord
@@ -26,6 +28,8 @@ By default, each field is mapped to a column in the database, where the conventi
 It is possible to override a field’s column name with the `com.github.aselab.activerecord.dsl.Column` annotation. For example to change the name you can do:
 
 ```scala
+package models
+
 import com.github.aselab.activerecord._
 import dsl._
 import java.util.Date
@@ -43,6 +47,8 @@ object Group extends ActiveRecordCompanion[Group]
 if set attribute value for transient field, you can use the `com.github.aselab.activerecord.dsl.Transient` annotation.
 
 ```scala
+package models
+
 import com.github.aselab.activerecord._
 import dsl._
 
@@ -64,6 +70,8 @@ The default (and strongly recommended) way of mapping nullable columns to fields
 If you use Scala ActiveRecord to create (or generate) your table schema, all fields have a not null constraint, and Option[] fields are nullable.
 
 ```scala
+package models
+
 import com.github.aselab.activerecord._
 import dsl._
 
@@ -166,6 +174,8 @@ Declare a val field with `table[T]` in the schema object.
 > **Note :** `T` is a type of ActiveRecord classes
 
 ```scala
+package models
+
 import com.github.aselab.activerecord._
 import com.github.aselab.activerecord.dsl._
 
@@ -185,6 +195,8 @@ Table column properties (unique, index, auto_increment etc.) are also defined `t
 For example to change the column attributes you can do:
 
 ```scala
+package models
+
 import com.github.aselab.activerecord._
 import com.github.aselab.activerecord.dsl._
 
