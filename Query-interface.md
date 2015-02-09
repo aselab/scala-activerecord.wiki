@@ -279,7 +279,72 @@ Client.compute(client => max(client.age))
 
 ## Group and Having
 
-No implement yet.
+> **Note :** Available version `0.3.1` or later.
+
+Allows to specify a `GROUP` clause.
+
+```sql
+SELECT "clients".* FROM "clients" GROUP BY name
+```
+
+### `count`
+
+`count` returns records counts by groups.
+
+```scala
+Client.group(_.age).count
+// => Map(10 -> 1, 20 -> 2, 25 -> 1, 30 -> 5)
+```
+
+### `max`
+
+```scala
+Client.group(_.name).max(_.age)
+Client.group(_.name).maximum(_.age)
+// => Map("tom" -> Some(20), "john" -> Some(30))
+```
+
+### `min`
+
+```scala
+Client.group(_.name).min(_.age)
+Client.group(_.name).minimum(_.age)
+// => Map("tom" -> Some(10), "john" -> Some(25))
+```
+
+### `avg`
+
+```scala
+Client.group(_.name).avg(_.age)
+Client.group(_.name).average(_.age)
+// => Map("tom" -> Some(22.4), "john" -> Some(28.5))
+```
+
+### `sum`
+
+```scala
+Client.group(_.name).sum(_.age)
+// => Map("tom" -> Some(80), "john" -> Some(120))
+```
+
+### `compute`
+
+```scala
+Client.group(_.name).compute(client => max(client.age))
+// => Map("tom" -> Some(20), "john" -> Some(30))
+```
+
+### `having`
+
+Allows to specify a `HAVING` clause.
+
+```scala
+Client.group(_.name).having(_.name === "tom").max(_.age)
+// => Map("tom" -> Some(20))
+
+Client.group(_.name).having(client => avg(client.age) > 20).sum(_.age)
+// => Map("john" -> Some(120))
+```
 
 ## Joining tables
 
