@@ -17,7 +17,6 @@ The format is `[running mode].[setting key] = [setting value]`.
 
 ```scala
 dev {
-  schema = "models.Tables"
   driver = "org.postgresql.Driver"
   jdbcurl = "jdbc:postgresql://hostname:5432/dbname"
   username = "user"
@@ -30,7 +29,6 @@ dev {
 }
 
 test {
-  schema = "models.Tables"
   driver = "org.h2.Driver"
   jdbcurl = "jdbc:h2:mem:test"
   autoCreate = true
@@ -39,6 +37,81 @@ test {
 ```
 
 If you set system property "run.mode" is `test`, H2 JDBC driver is used.
+
+### Changing Schema class
+
+By default, schema class is `models.Tables`.
+
+If you would be change the schema class, please describe in `some.packages.SchemaTables.[running mode].[setting key] = [setting value]` format.
+
+
+```scala
+some.packages.SchemaTables {
+  dev {
+    driver = "org.postgresql.Driver"
+    jdbcurl = "jdbc:postgresql://hostname:5432/dbname"
+    username = "user"
+    password = "xxxxxxxx"
+    partitionCount = 5
+    maxConnectionsPerPartition = 1
+    minConnectionsPerPartition = 5
+    autoCreate = false
+    autoDrop = false
+  }
+
+  test {
+    driver = "org.h2.Driver"
+    jdbcurl = "jdbc:h2:mem:test"
+    autoCreate = true
+    autoDrop = true
+  }
+}
+```
+
+### Using multiple Schema class
+
+If you want to use multiple database connections (defines some schema classes) please set as follows:
+
+```scala
+models.schema1.Schema1Tables {
+  dev {
+    driver = "org.postgresql.Driver"
+    jdbcurl = "jdbc:postgresql://hostname:5432/dbname"
+    username = "user"
+    password = "xxxxxxxx"
+    partitionCount = 5
+    maxConnectionsPerPartition = 1
+    minConnectionsPerPartition = 5
+    autoCreate = false
+    autoDrop = false
+  }
+
+  test {
+    driver = "org.h2.Driver"
+    jdbcurl = "jdbc:h2:mem:test"
+    autoCreate = true
+    autoDrop = true
+  }
+}
+
+models.schema2.Schema2Tables {
+  dev {
+    driver = "org.h2.Driver"
+    jdbcurl = "jdbc:h2:mem:schema2db"
+    autoCreate = true
+    autoDrop = true
+    user=sa
+    password=""
+  }
+
+  test {
+    driver = "org.h2.Driver"
+    jdbcurl = "jdbc:h2:mem:test"
+    autoCreate = true
+    autoDrop = true
+  }
+}
+```
 
 ### Configuration items
 
