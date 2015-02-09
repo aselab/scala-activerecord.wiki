@@ -35,7 +35,7 @@ initialCommands in console := """
 import com.github.aselab.activerecord._
 import com.github.aselab.activerecord.dsl._
 import models._
-SomeTables.initialize(Map("schema" -> "models.SomeTables"))
+SomeTables.initialize
 """
 ```
 
