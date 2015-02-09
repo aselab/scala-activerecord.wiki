@@ -7,6 +7,7 @@
 * [[Callbacks]]
 * [[Associations]]
 * [[Validations]]
+* [[Serialization and Deserialization]]
 * [[Logging And Debugging]]
 * [[Testing]]
 
