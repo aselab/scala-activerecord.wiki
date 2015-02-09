@@ -120,7 +120,6 @@ This is a list of available configuration items.
 
 Key name |  Type  | Description      | Default value
 ---------|--------|------------------|------------
-schema   | String | Schema definition class | "models.Tables"
 driver   | String | JDBC driver             | "org.h2.Driver"
 jdbcurl  | String | JDBC URL                | "jdbc:h2:mem:activerecord"
 username | String | Username for connection | (none)
