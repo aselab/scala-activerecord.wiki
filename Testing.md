@@ -33,8 +33,13 @@ You can use the `com.github.aselab.activerecord.ActiveRecordSpecification` trait
 import com.github.aselab.activerecord._
 
 object SomeModelSpecs extends ActiveRecordSpecification {
+  // You can override schema class in this specs (default models.Tables)
+  override def schema = some.packages.models.SomeTables
+
   // You can override database configuration in this specs
-  override val config = Map("schema" -> "com.example.models.Tables")
+  override def config = Map(
+    "jdbcurl" -> "jdbc:h2:mem:tables"
+  )
 
   // You can override beforeAll hook
   override def beforeAll = {
