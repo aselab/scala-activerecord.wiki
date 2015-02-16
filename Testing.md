@@ -18,11 +18,40 @@ libraryDependencies ++= Seq(
 
 ```scala
 test {
-  schema = "models.Tables"
   driver = "org.h2.Driver"
   jdbcurl = "jdbc:h2:mem:test"
 }
 
+```
+
+#### Changing Schema class
+
+By default, schema class is `models.Tables`.
+
+If you would be change the schema class, please describe in `some.packages.SchemaTables.[running mode].[setting key] = [setting value]` format.
+
+
+```scala
+some.packages.SchemaTables {
+  dev {
+    driver = "org.postgresql.Driver"
+    jdbcurl = "jdbc:postgresql://hostname:5432/dbname"
+    username = "user"
+    password = "xxxxxxxx"
+    partitionCount = 5
+    maxConnectionsPerPartition = 1
+    minConnectionsPerPartition = 5
+    autoCreate = false
+    autoDrop = false
+  }
+
+  test {
+    driver = "org.h2.Driver"
+    jdbcurl = "jdbc:h2:mem:test"
+    autoCreate = true
+    autoDrop = true
+  }
+}
 ```
 
 ### Test examples
