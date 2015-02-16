@@ -33,18 +33,6 @@ If you would be change the schema class, please describe in `some.packages.Schem
 
 ```scala
 some.packages.SchemaTables {
-  dev {
-    driver = "org.postgresql.Driver"
-    jdbcurl = "jdbc:postgresql://hostname:5432/dbname"
-    username = "user"
-    password = "xxxxxxxx"
-    partitionCount = 5
-    maxConnectionsPerPartition = 1
-    minConnectionsPerPartition = 5
-    autoCreate = false
-    autoDrop = false
-  }
-
   test {
     driver = "org.h2.Driver"
     jdbcurl = "jdbc:h2:mem:test"
