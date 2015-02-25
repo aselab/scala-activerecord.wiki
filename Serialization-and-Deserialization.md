@@ -1,4 +1,4 @@
-## Form seriazize and deserialize
+## Form serialize and deserialize
 
 ```scala
 import com.github.aselab.activerecord._
@@ -15,7 +15,7 @@ Person.bind(Map("name" -> "john", "age" -> "25"))
 // => Person("john", 25)
 ```
 
-## JSON seriazize and deserialize
+## JSON serialize and deserialize
 
 > **Note :** Available version `0.3.1` or later.
 
