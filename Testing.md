@@ -6,8 +6,8 @@ Add the following settings in build.sbt or project/Build.scala.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.3.0",
-  "com.github.aselab" %% "scala-activerecord-specs" % "0.3.0" % "test",
+  "com.github.aselab" %% "scala-activerecord" % "0.3.1",
+  "com.github.aselab" %% "scala-activerecord-specs" % "0.3.1" % "test",
   "org.specs2" %% "specs2-core" % "2.4.16" % "test"
 )
 ```
