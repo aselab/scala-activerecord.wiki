@@ -1,6 +1,6 @@
 ## Library dependencies
  
-The latest version of scala-activerecord is `0.3.0`.
+The latest version of scala-activerecord is `0.3.1`.
 
 ### Simple Build Tool (SBT)
 
@@ -9,9 +9,9 @@ Add the following settings in `build.sbt` or `project/Build.scala`.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.3.0",
-  "org.slf4j" % "slf4j-nop" % "1.7.7", // other options are: slf4j-simple, logback-classic, etc...
-  "com.h2database" % "h2" % "1.4.180" // See Supported databases, below.
+  "com.github.aselab" %% "scala-activerecord" % "0.3.1",
+  "org.slf4j" % "slf4j-nop" % "1.7.10", // other options are: slf4j-simple, logback-classic, etc...
+  "com.h2database" % "h2" % "1.4.185" // See Supported databases, below.
 )
 ```
 
@@ -24,17 +24,17 @@ Add the following settings in pom.xml.
   <dependency>
     <groupId>com.github.aselab</groupId>
     <artifactId>scala-activerecord_2.11</artifactId>
-    <version>0.3.0</version>
+    <version>0.3.1</version>
   </dependency>
   <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-nop</artifactId>
-    <version>1.7.7</version>
+    <version>1.7.10</version>
   </dependency>
   <dependency>
     <groupId>com.h2database</groupId>
     <artifactId>h2</artifactId>
-    <version>1.4.180</version>
+    <version>1.4.185</version>
   </dependency>
 </dependencies>
 ```
@@ -45,7 +45,7 @@ Add the following settings in pom.xml.
 
 sbt dependency:
 ```scala
-"com.h2database" % "h2" % "1.4.180"
+"com.h2database" % "h2" % "1.4.185"
 ```
 
 [[Database Settings]]:
@@ -58,7 +58,7 @@ jdbcurl = jdbc:h2:mem:activerecord
 
 sbt dependency:
 ```scala
-"mysql" % "mysql-connector-java" % "5.1.32"
+"mysql" % "mysql-connector-java" % "5.1.34"
 ```
 
 [[Database Settings]]:
