@@ -51,23 +51,19 @@ val client = Client.find(10)
 
 ### `findBy`
 
-> **Note :** This method is not type-safe yet. Use the `Model#where` method instead.
-
 Using `Model.findBy((key, value)*)` finds the first record by multiple fieldnames and values. For example:
 
 ```scala
 val john = Client.findBy("name", "john") 
 // => Some(Client("john")) or None
 
-val john25 = Client.findBy(("name", "john"), ("age", 25))
+val john25 = Client.findBy("name" -> "john", "age" -> 25)
 // => Some(Client("john", 25)) or None
 ```
 
 ### Find or build a new object
 
 #### `findByOrCreate`
-
-> **Note :** This method is not type-safe yet.
 
 Using `Model.findByOrCreate(model, fields*)` returns either the record that already exists or the new record. For example:
 
@@ -150,12 +146,10 @@ def clients(name: Option[String]): List[Client] = {
 
 ### `findAllBy`
 
-> **Note :** This method is not type-safe yet. Use the `Model#where` method instead.
-
 Using `Model.findByAll((key, value)*)` finds records by multiple fieldnames and values. For example:
 
 ```scala
-val clients = Clients.findAllBy(("name", "john"), ("age", 25))
+val clients = Clients.findAllBy("name" -> "john", "age" -> 25)
 // => found clients
 ```
 
