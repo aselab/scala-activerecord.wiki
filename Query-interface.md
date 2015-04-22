@@ -191,6 +191,16 @@ Client.select(c => &("name:" || c.name || ", age:" || c.age)).toList
 // => List[String]
 ```
 
+If you would like to only grab a single record per unique value in a certain field, you can use `distinct`:
+
+```scala
+Client.select(_.name).distinct.toList
+
+This would generate SQL like:
+```sql
+SELECT DISTINCT name FROM clients
+```
+
 ## Limit and Offset
 
 ### `limit`
