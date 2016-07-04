@@ -136,6 +136,6 @@ sbt dependency:
 
 [[Database Settings]]:
 ```
-driver = org.postgresql.Driver
+driver = org.sqlite.JDBC
 jdbcurl = jdbc:sqlite:sample.db
 ```
