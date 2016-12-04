@@ -214,10 +214,12 @@ object Tables extends ActiveRecordTables {
 ### Initializing and finalizing schema
 
 You must call `initialize` method of the schema object before using model classes.
-And then you should call `cleanup` method to release all resources.
+And then you should call `cleanup` method to release all resources. 
+
+If you are using Play with Guice to DI initialization logic with an `AbstractModule`, it is possible that the default `scala-activerecord` play plugin may have not fired yet and you will get a `com.github.aselab.activerecord.SchemaSettingException`. To fix this, you should ensure that your module encapsulates calls to `initialize` and `cleanup` against your schema tables definition.
 
 ```scala
-Tables.initialze
+Tables.initialize
 ...
 Tables.cleanup
 ```
