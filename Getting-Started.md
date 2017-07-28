@@ -1,6 +1,6 @@
 ## Library dependencies
  
-The latest version of scala-activerecord is `0.3.2`.
+The latest version of scala-activerecord is `0.4.0`.
 
 ### Simple Build Tool (SBT)
 
@@ -9,9 +9,9 @@ Add the following settings in `build.sbt` or `project/Build.scala`.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.3.2",
-  "org.slf4j" % "slf4j-nop" % "1.7.21", // other options are: slf4j-simple, logback-classic, etc...
-  "com.h2database" % "h2" % "1.4.192" // See Supported databases, below.
+  "com.github.aselab" %% "scala-activerecord" % "0.4.0",
+  "org.slf4j" % "slf4j-nop" % "1.7.25", // other options are: slf4j-simple, logback-classic, etc...
+  "com.h2database" % "h2" % "1.4.196" // See Supported databases, below.
 )
 ```
 
@@ -23,18 +23,18 @@ Add the following settings in pom.xml.
 <dependencies>
   <dependency>
     <groupId>com.github.aselab</groupId>
-    <artifactId>scala-activerecord_2.11</artifactId>
-    <version>0.3.2</version>
+    <artifactId>scala-activerecord_2.12</artifactId>
+    <version>0.4.0</version>
   </dependency>
   <dependency>
     <groupId>org.slf4j</groupId>
     <artifactId>slf4j-nop</artifactId>
-    <version>1.7.21</version>
+    <version>1.7.25</version>
   </dependency>
   <dependency>
     <groupId>com.h2database</groupId>
     <artifactId>h2</artifactId>
-    <version>1.4.192</version>
+    <version>1.4.196</version>
   </dependency>
 </dependencies>
 ```
@@ -45,7 +45,7 @@ Add the following settings in pom.xml.
 
 sbt dependency:
 ```scala
-"com.h2database" % "h2" % "1.4.185"
+"com.h2database" % "h2" % "1.4.196"
 ```
 
 [[Database Settings]]:
@@ -58,7 +58,7 @@ jdbcurl = jdbc:h2:mem:activerecord
 
 sbt dependency:
 ```scala
-"mysql" % "mysql-connector-java" % "5.1.34"
+"mysql" % "mysql-connector-java" % "6.0.6"
 ```
 
 [[Database Settings]]:
@@ -73,7 +73,7 @@ password = <password>
 
 sbt dependency:
 ```scala
-"org.postgresql" % "postgresql" % "9.3-1102-jdbc41"
+"org.postgresql" % "postgresql" % "42.1.3"
 ```
 
 [[Database Settings]]:
@@ -88,7 +88,7 @@ password = <password>
 
 sbt dependency:
 ```scala
-"org.apache.derby" % "derby" % "10.11.1.1"
+"org.apache.derby" % "derby" % "10.13.1.1"
 ```
 
 [[Database Settings]]:
@@ -131,7 +131,7 @@ jdbcurl = jdbc:db2@<hostname>:<port>/<database>
 
 sbt dependency:
 ```scala
-"org.xerial" % "sqlite-jdbc" % "3.8.11.2"
+"org.xerial" % "sqlite-jdbc" % "3.19.3"
 ```
 
 [[Database Settings]]:
