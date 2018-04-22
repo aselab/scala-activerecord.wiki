@@ -149,6 +149,9 @@ If you need to change the table name, you can override the default behavior in `
 For example:
 
 ```scala
+import com.github.aselab.activerecord._
+import com.github.aselab.activerecord.dsl._
+
 object Tables extends ActiveRecordTables {
   // change the convention of table name into ModelClass => "MODEL_CLASS"
   override def tableNameFromClass(c: Class[_]): String =
