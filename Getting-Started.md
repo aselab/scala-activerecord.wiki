@@ -1,6 +1,6 @@
 ## Library dependencies
  
-The latest version of scala-activerecord is `0.6.0`.
+The latest version of scala-activerecord is `0.6.1`.
 
 ### Simple Build Tool (SBT)
 
@@ -9,7 +9,7 @@ Add the following settings in `build.sbt` or `project/Build.scala`.
 
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.aselab" %% "scala-activerecord" % "0.6.0",
+  "com.github.aselab" %% "scala-activerecord" % "0.6.1",
   "org.slf4j" % "slf4j-nop" % "1.7.30", // other options are: slf4j-simple, logback-classic, etc...
   "com.h2database" % "h2" % "1.4.200" // See Supported databases, below.
 )
@@ -24,7 +24,7 @@ Add the following settings in pom.xml.
   <dependency>
     <groupId>com.github.aselab</groupId>
     <artifactId>scala-activerecord_2.13</artifactId>
-    <version>0.6.0</version>
+    <version>0.6.1</version>
   </dependency>
   <dependency>
     <groupId>org.slf4j</groupId>
