@@ -85,8 +85,8 @@ object Bar extends ActiveRecordCompanion[Bar]
 
 ...
 
-Foo(null).save  // => throws Exception 'NULL not allowed for column "FOO";'
-Bar(None).save  // => OK
+Foo(null).save()  // => throws Exception 'NULL not allowed for column "FOO";'
+Bar(None).save()  // => OK
 ```
 
 ### Available field types
@@ -115,7 +115,7 @@ case class Foo(var foo: String) extends ActiveRecord with Timestamps
 
 object Foo extends ActiveRecordCompanion[Foo]
 
-// val foo = Foo("foo").create
+// val foo = Foo("foo").create()
 // foo.createdAt // => created Timestamp
 // foo.updatedAt // => updated Timestamp
 ```
@@ -131,7 +131,7 @@ case class Foo(var foo: String) extends ActiveRecord with Datestamps
 
 object Foo extends ActiveRecordCompanion[Foo]
 
-// val foo = Foo("foo").create
+// val foo = Foo("foo").create()
 // foo.createdOn // => created Date
 // foo.updatedOn // => updated Date
 ```
@@ -229,7 +229,7 @@ Tables.cleanup
 ### Create
 
 ```scala
-Person("person1", 15).save
+Person("person1", 15).save()
 ```
 
 ### Find
