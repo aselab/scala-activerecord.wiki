@@ -1,4 +1,4 @@
-[BoneCP]: http://jolbox.com/
+[HikariCP]: https://github.com/brettwooldridge/HikariCP
 [HOCON]: https://github.com/typesafehub/config
 
 ## Running modes
@@ -116,7 +116,7 @@ models.schema2.Schema2Tables {
 ### Configuration items
 
 This is a list of available configuration items.
-> **Note :** JDBC datasource is managed by [BoneCP].
+> **Note :** JDBC datasource is managed by [HikariCP].
 
 Key name |  Type  | Description      | Default value
 ---------|--------|------------------|------------
@@ -124,9 +124,9 @@ driver   | String | JDBC driver             | "org.h2.Driver"
 jdbcurl  | String | JDBC URL                | "jdbc:h2:mem:activerecord"
 username | String | Username for connection | (none)
 password | String | Password for connection | (none)
-partitionCount | Integer | BoneCP partitionCount | (none)
-maxConnectionsPerPartition | Integer | BoneCP maxConnectionsPerPartition | (none) 
-minConnectionsPerPartition | Integer | BoneCP minConnectionsPerPartition| (none)
+partitionCount | Integer | HikariCP partitionCount | (none)
+maxConnectionsPerPartition | Integer | HikariCP maxConnectionsPerPartition | (none) 
+minConnectionsPerPartition | Integer | HikariCP minConnectionsPerPartition| (none)
 autoCreate | Boolean | Create tables automatically on Tables#initialize | true
 autoDrop | Boolean | Drop tables automatically on Tables#cleanup | false
 
