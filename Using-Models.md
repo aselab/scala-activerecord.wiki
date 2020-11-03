@@ -58,7 +58,7 @@ case class User(
   @Transient var fieldName = "Not saving the field"
 }
 
-object Group extends ActiveRecordCompanion[User]
+object User extends ActiveRecordCompanion[User]
 ```
 
 ### Nullable columns are mapped with Option[] fields
